@@ -134,3 +134,31 @@ def test_chunk_all_writes_jsonl_for_every_file(tmp_path: Path) -> None:
     records = [json.loads(line) for line in out.read_text(encoding="utf-8").splitlines()]
     assert count == len(records) == 4
     assert {r["source"] for r in records} == {"pns/PnS_Lecture_12", "osn/Lecture_1"}
+
+
+# --- Details of this implementation ---------------------------------------
+
+def test_text_before_the_first_marker_is_dropped() -> None:
+    chunks = run_chunk("# PnS Lecture 8\n\nNote: header\n\n" + DOC, "pns/PnS_Lecture_8", PAGE)
+    assert all("header" not in c["text"] for c in chunks)
+
+
+def test_document_without_markers_is_one_page() -> None:
+    chunks = run_chunk("Some plain notes\nwith two lines", "notes/todo", PAGE)
+    assert [(c["page"], c["text"]) for c in chunks] == [(1, "Some plain notes\nwith two lines")]
+
+
+def test_prepend_title_adds_source_and_slide_title() -> None:
+    chunks = run_chunk(DOC, "pns/PnS_Lecture_12", {**PAGE, "prepend_title": True})
+    assert chunks[0]["text"].startswith("pns/PnS_Lecture_12 | Conditional pmf\n")
+
+
+def test_fixed_chunks_record_the_page_they_start_on() -> None:
+    chunks = run_chunk(DOC, "pns/PnS_Lecture_12", FIXED)
+    assert chunks[0]["page"] == 1
+    assert chunks[-1]["page"] == 4
+
+
+def test_unknown_strategy_is_rejected() -> None:
+    with pytest.raises(ValueError):
+        chunk_document(DOC, "pns/PnS_Lecture_12", {**PAGE, "strategy": "sentences"})
