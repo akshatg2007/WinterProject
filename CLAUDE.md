@@ -48,6 +48,8 @@ results/           # one results file per experiment
 
 ## Commands
 (Fill in as the project grows.)
+- Extract text from data/raw: `python -m src.ingest.extract`
+- Run tests: `pytest`
 - Run evals: `python evals/run_evals.py --config <name>`
 - Start MCP server: `python -m src.server`
 - Inspect server: `npx @modelcontextprotocol/inspector`

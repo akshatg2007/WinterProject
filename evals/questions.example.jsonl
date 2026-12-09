@@ -1,0 +1,1 @@
+{"id": "q001", "question": "What is the difference between a process and a thread?", "expected_answer": "A process has its own address space; threads share the address space of their process.", "source_chunk_ids": ["os/lec03#0004"]}

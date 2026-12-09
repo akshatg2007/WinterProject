@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Secrets
+.env
+
+# Data (keep folder structure, not the files)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Indexes and caches
+indexes/
+*.faiss
+.chroma/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

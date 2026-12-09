@@ -1,0 +1,81 @@
+"""Convert PDFs, slides and text notes in data/raw/ to plain text in data/processed/.
+
+Usage: python -m src.ingest.extract [--raw data/raw] [--out data/processed]
+
+Each source file becomes one .txt file. Page/slide boundaries are kept as
+markers like "[page 3]" or "[slide 7]" so chunks can cite where they came from.
+Subfolders are preserved (e.g. data/raw/os/lec01.pdf -> data/processed/os/lec01.txt).
+"""
+
+import argparse
+from pathlib import Path
+
+from pypdf import PdfReader
+from pptx import Presentation
+
+
+def extract_pdf(path: Path) -> str:
+    reader = PdfReader(path)
+    parts = []
+    for i, page in enumerate(reader.pages, start=1):
+        parts.append(f"[page {i}]\n{(page.extract_text() or '').strip()}")
+    return "\n\n".join(parts)
+
+
+def extract_pptx(path: Path) -> str:
+    prs = Presentation(path)
+    parts = []
+    for i, slide in enumerate(prs.slides, start=1):
+        lines = []
+        for shape in slide.shapes:
+            if shape.has_text_frame:
+                text = shape.text_frame.text.strip()
+                if text:
+                    lines.append(text)
+        if slide.has_notes_slide:
+            notes = slide.notes_slide.notes_text_frame.text.strip()
+            if notes:
+                lines.append(f"Notes: {notes}")
+        parts.append(f"[slide {i}]\n" + "\n".join(lines))
+    return "\n\n".join(parts)
+
+
+def extract_text(path: Path) -> str:
+    return path.read_text(encoding="utf-8", errors="replace")
+
+
+EXTRACTORS = {
+    ".pdf": extract_pdf,
+    ".pptx": extract_pptx,
+    ".txt": extract_text,
+    ".md": extract_text,
+}
+
+
+def extract_all(raw_dir: Path, out_dir: Path) -> None:
+    files = [p for p in sorted(raw_dir.rglob("*")) if p.is_file()]
+    for src in files:
+        extractor = EXTRACTORS.get(src.suffix.lower())
+        if extractor is None:
+            if src.name != ".gitkeep":
+                print(f"skip (unsupported): {src}")
+            continue
+        dest = out_dir / src.relative_to(raw_dir).with_suffix(".txt")
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            dest.write_text(extractor(src), encoding="utf-8")
+            print(f"ok: {src} -> {dest}")
+        except Exception as e:  # keep going if one file is broken
+            print(f"FAILED: {src}: {e}")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--raw", type=Path, default=Path("data/raw"))
+    parser.add_argument("--out", type=Path, default=Path("data/processed"))
+    args = parser.parse_args()
+    extract_all(args.raw, args.out)
+
+
+if __name__ == "__main__":
+    main()

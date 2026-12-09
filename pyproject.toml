@@ -1,0 +1,22 @@
+[project]
+name = "winter-study-assistant"
+version = "0.1.0"
+description = "Context-engineered study assistant over course notes, exposed as an MCP server"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp[cli]>=1.2",
+    "sentence-transformers>=3.0",
+    "faiss-cpu>=1.8",
+    "rank-bm25>=0.2.2",
+    "pypdf>=4.0",
+    "python-pptx>=1.0",
+    "python-dotenv>=1.0",
+    "pyyaml>=6.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

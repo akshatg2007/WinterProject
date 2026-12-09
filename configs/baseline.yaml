@@ -1,0 +1,26 @@
+# Baseline experiment config. Copy this file to make a new experiment,
+# change ONE thing, and run: python evals/run_evals.py --config <name>
+name: baseline
+
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  index_dir: indexes/baseline
+  questions: evals/questions.jsonl
+  results_dir: results
+
+chunking:
+  strategy: fixed        # fixed | heading (later)
+  chunk_size: 500        # characters (or tokens, your choice — document it)
+  chunk_overlap: 50
+
+embedding:
+  model: sentence-transformers/all-MiniLM-L6-v2
+
+retrieval:
+  method: vector         # vector | bm25 | hybrid (later)
+  k: 5
+
+llm:
+  generator: gemini-2.0-flash
+  judge: gemini-2.0-flash
