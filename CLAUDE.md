@@ -48,7 +48,7 @@ results/           # one results file per experiment
 
 ## Commands
 (Fill in as the project grows.)
-- Extract text from data/raw: `python -m src.ingest.extract`
+- Extract text from data/raw + data/transcribed into data/processed: `python -m src.ingest.extract`
 - Run tests: `pytest`
 - Run evals: `python evals/run_evals.py --config <name>`
 - Start MCP server: `python -m src.server`
@@ -56,3 +56,6 @@ results/           # one results file per experiment
 
 ## Current status
 Week 1: baseline RAG and eval set. (Update this line each week.)
+- Data processing done: all courses (OSN, Science, PnS) extract to `data/processed/` as one `.txt` per lecture with `[page N]` markers.
+  PnS lectures 5–24 come from transcriptions in `data/transcribed/pns/` (lectures 7–8 include the handwritten notes), which override the raw PDFs.
+- Next: chunking (my part), then the eval set.
