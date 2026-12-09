@@ -24,6 +24,7 @@ uv run pytest
 ```
 configs/           # one YAML per experiment
 data/raw/          # original notes and slides (not committed)
+data/transcribed/  # transcriptions of image-only PDFs (committed)
 data/processed/    # extracted text and chunks (not committed)
 src/ingest/        # extraction and chunking
 src/retrieval/     # embeddings, vector store, search
