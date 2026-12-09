@@ -31,11 +31,19 @@ def course_of(question: dict) -> str:
     return question["id"].split("-")[0]
 
 
-def summarize_ranks(ranks: list[int | None], ks: list[int]) -> dict[str, float]:
-    """recall@k for each k, MRR and the question count."""
+def summarize(records: list[dict], ks: list[int]) -> dict[str, float]:
+    """recall@k and avg_chars@k for each k, MRR and the question count.
+
+    avg_chars@k is the mean total length of the top-k chunks: how much text a hit costs.
+    Bigger chunks hit more easily, so compare recall between chunkings at similar chars.
+    """
+    ranks = [r["rank"] for r in records]
     metrics: dict[str, float] = {f"recall@{k}": recall_at_k(ranks, k) for k in ks}
     metrics["mrr"] = mrr(ranks)
-    metrics["n_questions"] = len(ranks)
+    for k in ks:
+        totals = [sum(c["chars"] for c in r["retrieved"][:k]) for r in records]
+        metrics[f"avg_chars@{k}"] = sum(totals) / len(totals) if totals else 0.0
+    metrics["n_questions"] = len(records)
     return metrics
 
 
@@ -53,12 +61,15 @@ def run_retrieval_evals(
             "type": q["type"],
             "rank": rank,
             "labels": q["source_chunk_ids"],
-            "retrieved": [{"id": r["id"], "score": round(r["score"], 4)} for r in results],
+            "retrieved": [
+                {"id": r["id"], "score": round(r["score"], 4), "chars": len(r["text"])}
+                for r in results
+            ],
         })
 
-    metrics: dict[str, Any] = summarize_ranks([r["rank"] for r in records], ks)
+    metrics: dict[str, Any] = summarize(records, ks)
     metrics["by_course"] = {
-        course: summarize_ranks([r["rank"] for r in records if r["id"].startswith(course + "-")], ks)
+        course: summarize([r for r in records if r["id"].startswith(course + "-")], ks)
         for course in sorted({course_of(q) for q in answerable})
     }
     return metrics, records
@@ -81,12 +92,13 @@ def write_results(config: dict, metrics: dict, per_question: list[dict], notes: 
 
 
 def print_report(metrics: dict, records: list[dict], ks: list[int]) -> None:
-    header = "".join(f"{'R@' + str(k):>8}" for k in ks) + f"{'MRR':>8}{'n':>5}"
+    k_mid = 5 if 5 in ks else max(ks)
+    header = "".join(f"{'R@' + str(k):>8}" for k in ks) + f"{'MRR':>8}{'chars@' + str(k_mid):>10}{'n':>5}"
     print(f"{'':10}{header}")
 
     def row(name: str, m: dict) -> str:
         cells = "".join(f"{m[f'recall@{k}']:8.2f}" for k in ks)
-        return f"{name:10}{cells}{m['mrr']:8.2f}{m['n_questions']:5d}"
+        return f"{name:10}{cells}{m['mrr']:8.2f}{m[f'avg_chars@{k_mid}']:10.0f}{m['n_questions']:5d}"
 
     print(row("all", metrics))
     for course, m in metrics["by_course"].items():

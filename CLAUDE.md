@@ -70,4 +70,5 @@ Week 1: baseline RAG and eval set. (Update this line each week.)
   Eval sources are page labels (`<source>#p<page>`); a chunk is a hit if its `pages` covers a labelled page.
 - Eval set drafted: 60 questions in `evals/questions.md` (20 per course; OSN/Science drafted from sampled chunks, need review).
 - Eval set built (`evals/questions.jsonl`); textbook moved to `osn/book/`.
-- Next: dense retrieval (`src/retrieval/`), metrics (`evals/metrics.py`, spec in `tests/test_metrics.py`), first baseline run.
+- Dense retrieval (MiniLM + FAISS) and retrieval evals done. First runs: baseline R@1 0.56 / MRR 0.69 / R@10 0.98; fixed_all R@1 0.65 / MRR 0.76 (but its chunks span 2-3 slides; compare at equal `avg_chars@k`). Decision: keep baseline as the base.
+- Next: experiment `rerank` (cross-encoder over the dense top 20).

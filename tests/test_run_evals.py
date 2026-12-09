@@ -6,7 +6,7 @@ from evals.run_evals import run_retrieval_evals
 
 
 def chunk(source: str, page: int) -> dict:
-    return {"id": f"{source}#p{page}", "text": "", "source": source, "page": page,
+    return {"id": f"{source}#p{page}", "text": "x" * 100, "source": source, "page": page,
             "pages": [page], "score": 0.5}
 
 
@@ -45,3 +45,5 @@ def test_metrics_and_records() -> None:
     assert metrics["by_course"]["osn"]["recall@5"] == 0.0
     assert [r["rank"] for r in records] == [1, None]
     assert retriever.calls == [("q1", 5), ("q2", 5)]  # retrieves max(ks) once
+    assert metrics["avg_chars@1"] == 100
+    assert metrics["avg_chars@5"] == 200  # each fake result list has two chunks

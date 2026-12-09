@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from src.retrieval.embed import embed_texts, load_model
+from src.retrieval.rerank import load_reranker, rerank
 from src.retrieval.store import load_index, search_index
 
 METHODS = {"vector"}
@@ -39,8 +40,21 @@ class Retriever:
             )
         self.chunks = chunks
 
+        rerank_config = config["retrieval"].get("rerank") or {}
+        self.reranker = load_reranker(rerank_config["model"]) if rerank_config.get("enabled") else None
+        self.rerank_candidates = rerank_config.get("candidates", 0)
+
     def search(self, query: str, k: int | None = None) -> list[dict[str, Any]]:
-        """Top-k chunks for query, best first; each is the chunk dict plus "score"."""
+        """Top-k chunks for query, best first; each is the chunk dict plus "score".
+
+        With reranking on, dense search fetches max(k, candidates) chunks and the
+        cross-encoder picks the top k; "score" is then the cross-encoder score.
+        """
+        k = k or self.default_k
+        n_dense = max(k, self.rerank_candidates) if self.reranker else k
         query_vector = embed_texts(self.model, [query])[0]
-        hits = search_index(self.index, query_vector, k or self.default_k)
-        return [{**self.chunks[self.chunk_ids[row]], "score": score} for row, score in hits]
+        hits = search_index(self.index, query_vector, n_dense)
+        results = [{**self.chunks[self.chunk_ids[row]], "score": score} for row, score in hits]
+        if self.reranker:
+            results = rerank(self.reranker, query, results, k)
+        return results
