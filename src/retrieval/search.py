@@ -29,6 +29,7 @@ class Retriever:
         if self.method not in METHODS:
             raise ValueError(f"Unknown retrieval method {self.method!r}; available: {sorted(METHODS)}")
         self.default_k = config["retrieval"]["k"]
+        self.query_prefix = config["embedding"].get("query_prefix", "")
         self.model = load_model(config["embedding"]["model"])
         self.index, self.chunk_ids = load_index(Path(config["paths"]["index_dir"]))
         chunks = {c["id"]: c for c in load_chunks(Path(config["paths"]["chunks"]))}
@@ -52,7 +53,7 @@ class Retriever:
         """
         k = k or self.default_k
         n_dense = max(k, self.rerank_candidates) if self.reranker else k
-        query_vector = embed_texts(self.model, [query])[0]
+        query_vector = embed_texts(self.model, [self.query_prefix + query])[0]
         hits = search_index(self.index, query_vector, n_dense)
         results = [{**self.chunks[self.chunk_ids[row]], "score": score} for row, score in hits]
         if self.reranker:

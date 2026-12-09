@@ -30,6 +30,7 @@ chunking:
 
 embedding:
   model: sentence-transformers/all-MiniLM-L6-v2
+  query_prefix: ""       # text put before each query (not chunks) when embedding; some models expect one
 
 retrieval:
   method: vector         # vector | bm25 | hybrid (later)

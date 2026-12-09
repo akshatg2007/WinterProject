@@ -57,7 +57,8 @@ results/           # one results file per experiment
 - Find pages that mention terms (for eval sources): `python evals/find_sources.py <terms...> [--in <folder>] [--chunks <file>]`
 - Sample chunks to draft questions from: `python evals/sample_chunks.py --in <folder> --n 20 [--seed 1]`
 - Build the vector index (after chunking): `python -m src.retrieval.build --config <name>`
-- Run evals: `python evals/run_evals.py --config <name>`
+- Run evals: `python evals/run_evals.py --config <name> --notes "..."`
+- Compare two runs (config names or result files): `python evals/compare_results.py <old> <new>`
 - Start MCP server: `python -m src.server`
 - Inspect server: `npx @modelcontextprotocol/inspector`
 
@@ -71,4 +72,5 @@ Week 1: baseline RAG and eval set. (Update this line each week.)
 - Eval set drafted: 60 questions in `evals/questions.md` (20 per course; OSN/Science drafted from sampled chunks, need review).
 - Eval set built (`evals/questions.jsonl`); textbook moved to `osn/book/`.
 - Dense retrieval (MiniLM + FAISS) and retrieval evals done. First runs: baseline R@1 0.56 / MRR 0.69 / R@10 0.98; fixed_all R@1 0.65 / MRR 0.76 (but its chunks span 2-3 slides; compare at equal `avg_chars@k`). Decision: keep baseline as the base.
-- Next: experiment `rerank` (cross-encoder over the dense top 20).
+- `rerank` (ms-marco cross-encoder over dense top 20): 14 better / 13 worse, R@1 flat: no gain, kept off. fixed_all retrieves ~16% less text than baseline at better R@1, so **fixed_all is the new base**.
+- Next: experiment `bge_small` (fixed_all + BAAI/bge-small-en-v1.5 with its query instruction).
