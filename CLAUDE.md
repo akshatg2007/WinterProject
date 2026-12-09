@@ -8,8 +8,9 @@ Full plan and week-by-week schedule: `Winter AI Project.md` (read it when you ne
 
 ## Learning mode (important)
 This is a learning project. I want to understand the system, not just have it working.
-- **I write the core pieces myself:** the retrieval pipeline, the eval metrics and the MCP tool definitions. For these, explain concepts and review my code. Don't write them for me unless I ask.
-- **You can write freely:** boilerplate, setup scripts, PDF/slide-to-text conversion, test scaffolding and debugging help.
+- **You write all the code**, including the core pieces (retrieval pipeline, eval metrics, MCP tools). I make the decisions.
+- **Bring me the decisions:** when there are real alternatives (an algorithm, a model, a trade-off), lay out the options with a recommendation and let me choose. Don't ask about things with an obvious default.
+- Explain what each core piece does and why, briefly, so I understand the system.
 - When you suggest a technique, briefly explain *why* it should help and how we'll measure it.
 - Use LaTeX for any math.
 

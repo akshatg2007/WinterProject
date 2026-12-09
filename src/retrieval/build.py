@@ -5,18 +5,13 @@ Rerun it whenever the chunks or the embedding model change.
 """
 
 import argparse
-import json
 import time
 from pathlib import Path
 
 from src.config import load_config
 from src.retrieval.embed import embed_texts, load_model
+from src.retrieval.search import load_chunks
 from src.retrieval.store import build_index, save_index
-
-
-def load_chunks(path: Path) -> list[dict]:
-    with path.open(encoding="utf-8") as f:
-        return [json.loads(line) for line in f if line.strip()]
 
 
 def main() -> None:
@@ -30,7 +25,7 @@ def main() -> None:
 
     start = time.perf_counter()
     model = load_model(config["embedding"]["model"])
-    vectors = embed_texts(model, [c["text"] for c in chunks])
+    vectors = embed_texts(model, [c["text"] for c in chunks], show_progress=True)
     index = build_index(vectors)
     index_dir = Path(config["paths"]["index_dir"])
     save_index(index, [c["id"] for c in chunks], index_dir)

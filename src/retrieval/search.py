@@ -1,26 +1,46 @@
 """Search entry point: query -> top-k chunks. Later: BM25, hybrid (RRF), reranking.
 
-YOU WRITE THIS (core piece). Method and k come from config["retrieval"].
+Method and k come from config["retrieval"]. Both run_evals.py and the MCP server use
+Retriever, so they search exactly the same way.
 """
 
+import json
+from pathlib import Path
 from typing import Any
+
+from src.retrieval.embed import embed_texts, load_model
+from src.retrieval.store import load_index, search_index
+
+METHODS = {"vector"}
+
+
+def load_chunks(path: Path) -> list[dict[str, Any]]:
+    """Read a chunks JSONL file."""
+    with path.open(encoding="utf-8") as f:
+        return [json.loads(line) for line in f if line.strip()]
 
 
 class Retriever:
-    """Holds what a search needs (model, index, chunks by id) so it loads only once.
-
-    Both run_evals.py and the MCP server use this, so they search the same way.
-    """
+    """Loads the model, index and chunks once; then answers queries."""
 
     def __init__(self, config: dict[str, Any]) -> None:
-        """Load the embedding model, the index from paths.index_dir, and the chunks
-        from paths.chunks (as a dict: chunk id -> chunk)."""
-        raise NotImplementedError
+        self.method = config["retrieval"]["method"]
+        if self.method not in METHODS:
+            raise ValueError(f"Unknown retrieval method {self.method!r}; available: {sorted(METHODS)}")
+        self.default_k = config["retrieval"]["k"]
+        self.model = load_model(config["embedding"]["model"])
+        self.index, self.chunk_ids = load_index(Path(config["paths"]["index_dir"]))
+        chunks = {c["id"]: c for c in load_chunks(Path(config["paths"]["chunks"]))}
+        missing = [cid for cid in self.chunk_ids if cid not in chunks]
+        if missing:
+            raise ValueError(
+                f"{len(missing)} indexed chunks are not in {config['paths']['chunks']} "
+                "(chunks changed since the index was built?): rebuild the index"
+            )
+        self.chunks = chunks
 
     def search(self, query: str, k: int | None = None) -> list[dict[str, Any]]:
-        """Return the top-k chunks for query, best first.
-
-        Each result is the chunk dict (id, text, source, page, pages) plus a "score".
-        k defaults to config["retrieval"]["k"].
-        """
-        raise NotImplementedError
+        """Top-k chunks for query, best first; each is the chunk dict plus "score"."""
+        query_vector = embed_texts(self.model, [query])[0]
+        hits = search_index(self.index, query_vector, k or self.default_k)
+        return [{**self.chunks[self.chunk_ids[row]], "score": score} for row, score in hits]
