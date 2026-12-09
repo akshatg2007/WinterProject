@@ -206,8 +206,7 @@ $f_{X|\Theta}(x \mid \theta)\, f_\Theta(\theta)$, so the prior is included.
 
 Drafts written from sampled chunks of the lecture slides and OSTEP (`sample_chunks.py`, seed 1),
 with extra sources found by `find_sources.py`. Network questions also cite the networking
-textbook at its current path (`osn/OSN_Textbook_-_...`): if you move it into `osn/book/`,
-find-and-replace `osn/OSN_Textbook` with `osn/book/OSN_Textbook`.
+textbook (`osn/book/OSN_Textbook_-_...`).
 
 ## osn-001 · definition
 **Question:** What is a page fault, and why is it called a "fault" when the memory access is perfectly legal?
@@ -235,7 +234,7 @@ tunable tables and a priority boost about every second; FreeBSD uses a formula b
 usually bind to well-known ports (0–1023, e.g. 80 for HTTP), while clients get ephemeral ports that the
 OS assigns temporarily.
 
-**Sources:** osn/OSN_Lecture_09_-_Transport_Layer#p11, osn/OSN_Lecture_09_-_Transport_Layer#p12, osn/OSN_Textbook_-_Computer_Networking_A_Top-Down_Approach#p231
+**Sources:** osn/OSN_Lecture_09_-_Transport_Layer#p11, osn/OSN_Lecture_09_-_Transport_Layer#p12, osn/book/OSN_Textbook_-_Computer_Networking_A_Top-Down_Approach#p231
 
 ## osn-004 · comparison
 **Question:** With segmentation, how does the hardware know which segment an address belongs to? Compare the two approaches.
@@ -275,7 +274,7 @@ to user mode.
 them. Presentation (L6): makes sure data is in a format both sides understand, including encryption
 and compression. Application (L7): provides network services to applications such as browsers and email.
 
-**Sources:** osn/OSN_Lecture_08_-_Networks_Introduction#p29, osn/OSN_Textbook_-_Computer_Networking_A_Top-Down_Approach#p80
+**Sources:** osn/OSN_Lecture_08_-_Networks_Introduction#p29, osn/book/OSN_Textbook_-_Computer_Networking_A_Top-Down_Approach#p80
 
 ## osn-008 · concept
 **Question:** How does a file system reduce disk I/O with caching, and why is a unified page cache better than a fixed-size file cache?
