@@ -79,4 +79,4 @@ Week 1: baseline RAG and eval set. (Update this line each week.)
 - Labels expanded by pooling: 275 candidate pages read, 38 added to 22 questions (`evals/pool/added_labels.md`).
 - Expanded labels, R@1 / MRR / chars@5: baseline 0.69 / 0.78 / 3397, fixed_all 0.76 / 0.85 / 2863, rerank 0.69 / 0.81, bge_small 0.78 / 0.86 (10 better / 8 worse vs fixed_all: tie, **keep MiniLM**). fixed_all confirmed as base.
 - Hybrid search added (`method: bm25 | hybrid`; BM25 + RRF, `retrieval.hybrid` in config). Configs `bm25` (diagnostic) and `hybrid` differ from fixed_all only in method.
-- Next: run `bm25` and `hybrid`, compare `hybrid` against `fixed_all`.
+- `bm25` alone: R@1 0.50 / MRR 0.66 (4 misses). `hybrid`: R@1 0.67 / MRR 0.78, 4 better / 10 worse vs fixed_all (PnS formula questions hurt most): **worse, keep vector**.
