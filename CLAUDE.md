@@ -51,6 +51,7 @@ results/           # one results file per experiment
 - Extract text from data/raw + data/transcribed into data/processed: `python -m src.ingest.extract`
 - Chunk data/processed into chunks.jsonl: `python -m src.ingest.chunk --config <name>`
 - Run tests: `pytest`
+- Check the eval questions: `python evals/check_questions.py [--questions <file>]`
 - Run evals: `python evals/run_evals.py --config <name>`
 - Start MCP server: `python -m src.server`
 - Inspect server: `npx @modelcontextprotocol/inspector`
