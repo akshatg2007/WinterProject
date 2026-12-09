@@ -59,6 +59,7 @@ results/           # one results file per experiment
 - Build the vector index (after chunking): `python -m src.retrieval.build --config <name>`
 - Run evals: `python evals/run_evals.py --config <name> --notes "..."`
 - Compare two runs (config names or result files): `python evals/compare_results.py <old> <new>`
+- Pool unlabelled top-ranked pages for label review: `python evals/pool_candidates.py [--depth 3]` (writes `evals/pool/candidates.md`)
 - Start MCP server: `python -m src.server`
 - Inspect server: `npx @modelcontextprotocol/inspector`
 
@@ -73,4 +74,6 @@ Week 1: baseline RAG and eval set. (Update this line each week.)
 - Eval set built (`evals/questions.jsonl`); textbook moved to `osn/book/`.
 - Dense retrieval (MiniLM + FAISS) and retrieval evals done. First runs: baseline R@1 0.56 / MRR 0.69 / R@10 0.98; fixed_all R@1 0.65 / MRR 0.76 (but its chunks span 2-3 slides; compare at equal `avg_chars@k`). Decision: keep baseline as the base.
 - `rerank` (ms-marco cross-encoder over dense top 20): 14 better / 13 worse, R@1 flat: no gain, kept off. fixed_all retrieves ~16% less text than baseline at better R@1, so **fixed_all is the new base**.
-- Next: experiment `bge_small` (fixed_all + BAAI/bge-small-en-v1.5 with its query instruction).
+- `bge_small` (fixed_all + bge-small): 12 better / 11 worse, MRR equal (Science better, OSN/PnS worse): tie, **keep MiniLM**.
+- All runs put the right lecture first 83% of the time and differ only on the page: labels likely too narrow.
+- Next: expand labels by pooling (top-3 unlabelled pages from every run, judged by reading), then rerun all configs.
