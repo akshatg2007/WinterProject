@@ -55,6 +55,7 @@ results/           # one results file per experiment
 - Check an existing questions JSONL: `python evals/check_questions.py [--questions <file>]`
 - Find pages that mention terms (for eval sources): `python evals/find_sources.py <terms...> [--in <folder>] [--chunks <file>]`
 - Sample chunks to draft questions from: `python evals/sample_chunks.py --in <folder> --n 20 [--seed 1]`
+- Build the vector index (after chunking): `python -m src.retrieval.build --config <name>`
 - Run evals: `python evals/run_evals.py --config <name>`
 - Start MCP server: `python -m src.server`
 - Inspect server: `npx @modelcontextprotocol/inspector`
@@ -67,4 +68,5 @@ Week 1: baseline RAG and eval set. (Update this line each week.)
   Baseline: `page` for slides, `fixed` 800/100 for `osn/book/`. Experiment `fixed_all`: `fixed` for slides too.
   Eval sources are page labels (`<source>#p<page>`); a chunk is a hit if its `pages` covers a labelled page.
 - Eval set drafted: 60 questions in `evals/questions.md` (20 per course; OSN/Science drafted from sampled chunks, need review).
-- Next: review the drafts, build `evals/questions.jsonl`, then embeddings + retrieval.
+- Eval set built (`evals/questions.jsonl`); textbook moved to `osn/book/`.
+- Next: dense retrieval (`src/retrieval/`), metrics (`evals/metrics.py`, spec in `tests/test_metrics.py`), first baseline run.

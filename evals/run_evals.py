@@ -39,8 +39,14 @@ def main() -> None:
     questions = load_questions(Path(config["paths"]["questions"]))
     print(f"Loaded {len(questions)} questions for config '{config['name']}'")
 
-    # TODO (you): for each question, retrieve top-k chunks, compute metrics
-    # from evals/metrics.py, and aggregate them into this dict.
+    # TODO (you): retrieval evals.
+    # 1. retriever = Retriever(config); ks = config["evals"]["recall_ks"]
+    # 2. Skip unanswerable questions (empty source_chunk_ids) for retrieval metrics.
+    # 3. For each answerable question: retrieve max(ks) chunks, then
+    #    first_hit_rank(results, q["source_chunk_ids"]).
+    # 4. metrics = {"recall@1": ..., ..., "mrr": ..., "n_questions": ...}
+    # 5. Also keep a per-question list (id, rank, top retrieved chunk ids) and save it
+    #    with the results: the misses tell you what to try next.
     metrics: dict = {}
 
     out = write_results(config, metrics, args.notes)
