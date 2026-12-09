@@ -9,13 +9,29 @@ Open the Markdown preview (VS Code: Ctrl+Shift+V) to see the math rendered.
 Format of each question (the type after "·" is optional):
 
 - `## <id> · <type>`: ids are `pns-001`, `osn-001`, `sci-001`, ...
-  Types: definition, concept, formula, multi-slide, handwritten, unanswerable.
+  Types (any label works; these are the usual ones):
+  - definition: "What is a moment generating function?"
+  - concept: an explanation or a "why" question.
+  - comparison: two topics at once, e.g. MAP vs. MLE.
+  - formula: asks for a formula or a result.
+  - derivation: "Show why ..." / "Derive ...". Sources: every page the derivation spans.
+    Answer: the key steps, not the full working, so the judge can check them.
+  - calculation: a numeric problem, e.g. "$P(X > 3)$ for $X \sim Exp(0.5)$?". No slide has the
+    number, so Sources are the slides with the needed formula, and the answer is the number
+    (with the formula used). These also test the model's arithmetic, so keep them labelled.
+  - worked-example: a specific example from the slides.
+  - multi-slide: the answer is spread across slides or lectures.
+  - handwritten: the answer is only in the handwritten notes.
+  - unanswerable: not in the notes (Sources: none). Include a "derive X" where X isn't derived
+    in the notes, to check the assistant says so instead of using a textbook proof.
 - `**Question:**` in your own words, the way you'd really ask it.
 - `**Answer:**` the answer you'd accept. It can span several lines.
 - `**Sources:**` chunk ids from `data/processed/chunks.jsonl` that contain the answer,
   comma-separated, or `none` if the notes don't cover it.
 
-Goal: about 20 questions per course, with a mix of types and lectures, and 2-3 unanswerable ones.
+Goal: about 20 questions per course, with a mix of types and lectures. A rough mix: 4 definition,
+4 concept/comparison, 3 formula, 3 derivation, 2 calculation, 1-2 worked-example/handwritten,
+2-3 unanswerable.
 
 # PnS
 
