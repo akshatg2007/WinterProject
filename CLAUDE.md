@@ -1,0 +1,56 @@
+# CLAUDE.md
+
+## Project
+A study assistant over my course notes and slides, exposed as an **MCP server**.
+The goal is to learn **context engineering** and **evals**: improve what the model sees, one change at a time, and measure whether each change helped.
+
+Full plan and week-by-week schedule: `Winter AI Project.md` (read it when you need the bigger picture).
+
+## Learning mode (important)
+This is a learning project. I want to understand the system, not just have it working.
+- **I write the core pieces myself:** the retrieval pipeline, the eval metrics and the MCP tool definitions. For these, explain concepts and review my code. Don't write them for me unless I ask.
+- **You can write freely:** boilerplate, setup scripts, PDF/slide-to-text conversion, test scaffolding and debugging help.
+- When you suggest a technique, briefly explain *why* it should help and how we'll measure it.
+- Use LaTeX for any math.
+
+## Stack
+- Python 3.11+, managed with `uv` (or venv + pip)
+- MCP: official Python SDK / FastMCP
+- Embeddings: small local model (sentence-transformers) or an API
+- Vector store: FAISS or Chroma
+- Keyword search: BM25 (`rank_bm25`)
+- LLM for generation and judging: API free tiers (Gemini / Groq / OpenRouter). Keys go in `.env`, never committed.
+- Machine: Windows laptop, RTX 2050 with 4 GB VRAM, 16 GB RAM. Prefer WSL2. Don't plan around running large local models.
+
+## Planned layout
+```
+data/raw/          # original notes and slides (not committed if large)
+data/processed/    # extracted text and chunks
+src/ingest/        # loading and chunking
+src/retrieval/     # embeddings, vector store, hybrid search, reranking
+src/server/        # MCP server (tools, resources, prompts)
+evals/questions.jsonl   # eval set: question, expected answer, source chunk ids
+evals/run_evals.py      # runs metrics and writes results
+results/           # one results file per experiment
+```
+
+## Evals: the core habit
+- **Change one thing at a time**, rerun the evals, compare with the previous run.
+- **Retrieval metric:** recall@k, plus MRR if useful.
+- **Answer quality:** faithfulness, correctness and relevance, graded by an LLM-as-judge with a fixed rubric.
+- Log every experiment to `results/` with: config, date, metrics, short notes.
+- Never claim an improvement without an eval run that shows it.
+
+## Conventions
+- Keep configs (chunk size, k, model names) in one config file, not hard-coded.
+- Small, readable functions with type hints. No heavy frameworks (LangChain etc.) unless I decide to add one.
+- Commit after each working step with a clear message.
+
+## Commands
+(Fill in as the project grows.)
+- Run evals: `python evals/run_evals.py --config <name>`
+- Start MCP server: `python -m src.server`
+- Inspect server: `npx @modelcontextprotocol/inspector`
+
+## Current status
+Week 1: baseline RAG and eval set. (Update this line each week.)
