@@ -20,6 +20,11 @@ chunking:
   # Used by every strategy
   min_chars: 0           # drop chunks shorter than this (title/divider slides); 0 keeps all
   prepend_title: false   # prefix each chunk's text with "<source> | <slide title>" before embedding
+  # Per-folder settings (folder relative to processed_dir; replaces the defaults above).
+  # Book chapters are long continuous pages: one page is ~600-800 tokens, far past the
+  # embedding model's 256-token limit, so they use fixed windows.
+  overrides:
+    osn/book: {strategy: fixed, chunk_size: 800, chunk_overlap: 100}
 
 embedding:
   model: sentence-transformers/all-MiniLM-L6-v2

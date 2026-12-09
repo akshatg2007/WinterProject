@@ -9,12 +9,15 @@ Each line of the questions file is one JSON object:
     id                 unique, e.g. "q001"
     question           the question, in your own words
     expected_answer    the answer you'd accept (used by the LLM judge later)
-    source_chunk_ids   chunk ids that contain the answer ([] = not answerable from the notes)
+    source_chunk_ids   pages that contain the answer, as "<source>#p<page>", e.g.
+                       "pns/PnS_Lecture_8#p16" ([] = not answerable from the notes).
+                       These match page-strategy chunk ids, and also chunks from any
+                       other strategy that cover that page.
     type               optional label, e.g. definition | concept | formula | multi-slide |
                        handwritten | unanswerable (used to break metrics down later)
 
 Checks: valid JSON, required fields present and non-empty, unique ids, and that
-every source_chunk_id exists in the chunks file (skipped with a warning if the
+every source label is a page some chunk covers (or an exact chunk id) (skipped with a warning if the
 chunks file isn't there yet). Exits with status 1 if any check fails.
 """
 
@@ -44,6 +47,16 @@ def load_jsonl(path: Path) -> tuple[list[dict], list[str]]:
     return records, errors
 
 
+def known_labels(chunks: list[dict]) -> set[str]:
+    """Every valid source label: exact chunk ids plus "<source>#p<page>" for each page a chunk covers."""
+    labels = set()
+    for chunk in chunks:
+        labels.add(chunk["id"])
+        for page in chunk.get("pages", [chunk["page"]]):
+            labels.add(f"{chunk['source']}#p{page}")
+    return labels
+
+
 def check_questions(questions: list[dict], chunk_ids: set[str] | None) -> list[str]:
     """Return a list of problems. chunk_ids=None skips the chunk-id check."""
     errors = []
@@ -65,7 +78,7 @@ def check_questions(questions: list[dict], chunk_ids: set[str] | None) -> list[s
         if chunk_ids is not None:
             for chunk_id in sources:
                 if chunk_id not in chunk_ids:
-                    errors.append(f"{name}: chunk id '{chunk_id}' not found in chunks file")
+                    errors.append(f"{name}: '{chunk_id}' is not a page any chunk covers")
     return errors
 
 
@@ -106,7 +119,7 @@ def main() -> None:
     if chunks_path.exists():
         chunks, chunk_errors = load_jsonl(chunks_path)
         errors += [f"{chunks_path}: {e}" for e in chunk_errors]
-        chunk_ids = {c["id"] for c in chunks}
+        chunk_ids = known_labels(chunks)
     else:
         print(f"warning: {chunks_path} not found, so chunk ids were not checked. "
               "Run: python -m src.ingest.chunk --config baseline")

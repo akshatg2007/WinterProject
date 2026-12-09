@@ -32,7 +32,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from evals.check_questions import check_questions, load_jsonl, summarize  # noqa: E402
+from evals.check_questions import check_questions, known_labels, load_jsonl, summarize  # noqa: E402
 from src.config import load_config  # noqa: E402
 
 HEADING = re.compile(r"^##\s+(\S+)(?:\s*[·|-]\s*(.+?))?\s*$")
@@ -104,7 +104,7 @@ def main() -> None:
     chunks_path = Path(load_config(args.config)["paths"]["chunks"])
     chunk_ids = None
     if chunks_path.exists():
-        chunk_ids = {c["id"] for c in load_jsonl(chunks_path)[0]}
+        chunk_ids = known_labels(load_jsonl(chunks_path)[0])
     else:
         print(f"warning: {chunks_path} not found, so chunk ids were not checked. "
               "Run: python -m src.ingest.chunk --config baseline\n")
