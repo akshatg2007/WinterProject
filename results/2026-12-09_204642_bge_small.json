@@ -1,0 +1,3455 @@
+{
+  "date": "2026-12-09_204642",
+  "config": {
+    "name": "bge_small",
+    "paths": {
+      "raw_dir": "data/raw",
+      "processed_dir": "data/processed",
+      "chunks": "data/processed/chunks_fixed_all.jsonl",
+      "index_dir": "indexes/bge_small",
+      "questions": "evals/questions.jsonl",
+      "results_dir": "results"
+    },
+    "chunking": {
+      "strategy": "fixed",
+      "chunk_size": 500,
+      "chunk_overlap": 50,
+      "min_chars": 0,
+      "prepend_title": false,
+      "overrides": {
+        "osn/book": {
+          "strategy": "fixed",
+          "chunk_size": 800,
+          "chunk_overlap": 100
+        }
+      }
+    },
+    "embedding": {
+      "model": "BAAI/bge-small-en-v1.5",
+      "query_prefix": "Represent this sentence for searching relevant passages: "
+    },
+    "retrieval": {
+      "method": "vector",
+      "k": 5,
+      "rerank": {
+        "enabled": false,
+        "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+        "candidates": 20
+      }
+    },
+    "evals": {
+      "recall_ks": [
+        1,
+        3,
+        5,
+        10
+      ]
+    },
+    "llm": {
+      "generator": "gemini-2.0-flash",
+      "judge": "gemini-2.0-flash"
+    }
+  },
+  "notes": "expanded labels",
+  "metrics": {
+    "recall@1": 0.7777777777777778,
+    "recall@3": 0.9444444444444444,
+    "recall@5": 0.9814814814814815,
+    "recall@10": 1.0,
+    "mrr": 0.8591563786008231,
+    "avg_chars@1": 568.5185185185185,
+    "avg_chars@3": 1720.4814814814815,
+    "avg_chars@5": 2861.074074074074,
+    "avg_chars@10": 5690.092592592592,
+    "n_questions": 54,
+    "by_course": {
+      "osn": {
+        "recall@1": 0.6666666666666666,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.8148148148148148,
+        "avg_chars@1": 746.1111111111111,
+        "avg_chars@3": 2205.9444444444443,
+        "avg_chars@5": 3632.6666666666665,
+        "avg_chars@10": 7161.888888888889,
+        "n_questions": 18
+      },
+      "pns": {
+        "recall@1": 0.8888888888888888,
+        "recall@3": 0.8888888888888888,
+        "recall@5": 0.9444444444444444,
+        "recall@10": 1.0,
+        "mrr": 0.9089506172839505,
+        "avg_chars@1": 463.27777777777777,
+        "avg_chars@3": 1449.6666666666667,
+        "avg_chars@5": 2437.9444444444443,
+        "avg_chars@10": 4935.944444444444,
+        "n_questions": 18
+      },
+      "sci": {
+        "recall@1": 0.7777777777777778,
+        "recall@3": 0.9444444444444444,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.8537037037037037,
+        "avg_chars@1": 496.1666666666667,
+        "avg_chars@3": 1505.8333333333333,
+        "avg_chars@5": 2512.6111111111113,
+        "avg_chars@10": 4972.444444444444,
+        "n_questions": 18
+      }
+    }
+  },
+  "per_question": [
+    {
+      "id": "pns-001",
+      "type": "definition",
+      "rank": 1,
+      "labels": [
+        "pns/PnS_Lecture_6#p11",
+        "pns/PnS_Lecture_18#p4"
+      ],
+      "retrieved": [
+        {
+          "id": "pns/PnS_Lecture_6#c0010",
+          "score": 0.7521,
+          "chars": 195
+        },
+        {
+          "id": "pns/PnS_Lecture_6#c0009",
+          "score": 0.7232,
+          "chars": 492
+        },
+        {
+          "id": "pns/PnS_Lecture_18#c0005",
+          "score": 0.7116,
+          "chars": 489
+        },
+        {
+          "id": "pns/PnS_Lecture_14#c0002",
+          "score": 0.7053,
+          "chars": 498
+        },
+        {
+          "id": "pns/PnS_Lecture_22#c0026",
+          "score": 0.6933,
+          "chars": 358
+        },
+        {
+          "id": "pns/PnS_Lecture_22#c0025",
+          "score": 0.669,
+          "chars": 499
+        },
+        {
+          "id": "pns/PnS_Lecture_6#c0007",
+          "score": 0.6683,
+          "chars": 498
+        },
+        {
+          "id": "pns/PnS_Lecture_23#c0012",
+          "score": 0.6625,
+          "chars": 494
+        },
+        {
+          "id": "pns/PnS_Lecture_3#c0026",
+          "score": 0.6613,
+          "chars": 497
+        },
+        {
+          "id": "pns/PnS_Lecture_3#c0027",
+          "score": 0.661,
+          "chars": 495
+        }
+      ]
+    },
+    {
+      "id": "pns-002",
+      "type": "multi-slide",
+      "rank": 1,
+      "labels": [
+        "pns/PnS_Lecture_6#p10",
+        "pns/PnS_Lecture_7#p59",
+        "pns/PnS_Lecture_7#p61",
+        "pns/PnS_Lecture_7#p62",
+        "pns/PnS_Lecture_7#p60"
+      ],
+      "retrieved": [
+        {
+          "id": "pns/PnS_Lecture_7#c0053",
+          "score": 0.6952,
+          "chars": 459
+        },
+        {
+          "id": "pns/PnS_Lecture_6#c0009",
+          "score": 0.6695,
+          "chars": 492
+        },
+        {
+          "id": "pns/PnS_Lecture_13#c0000",
+          "score": 0.6639,
+          "chars": 497
+        },
+        {
+          "id": "pns/PnS_Lecture_12#c0000",
+          "score": 0.6601,
+          "chars": 497
+        },
+        {
+          "id": "pns/PnS_Lecture_20#c0010",
+          "score": 0.6575,
+          "chars": 485
+        },
+        {
+          "id": "pns/PnS_Lecture_7#c0007",
+          "score": 0.6563,
+          "chars": 489
+        },
+        {
+          "id": "pns/PnS_Lecture_2#c0013",
+          "score": 0.6533,
+          "chars": 493
+        },
+        {
+          "id": "pns/PnS_Lecture_7#c0008",
+          "score": 0.6518,
+          "chars": 496
+        },
+        {
+          "id": "pns/PnS_Lecture_21#c0004",
+          "score": 0.6516,
+          "chars": 496
+        },
+        {
+          "id": "pns/PnS_Lecture_23#c0000",
+          "score": 0.6502,
+          "chars": 496
+        }
+      ]
+    },
+    {
+      "id": "pns-003",
+      "type": "handwritten",
+      "rank": 4,
+      "labels": [
+        "pns/PnS_Lecture_8#p3"
+      ],
+      "retrieved": [
+        {
+          "id": "pns/PnS_Lecture_18#c0009",
+          "score": 0.7218,
+          "chars": 496
+        },
+        {
+          "id": "pns/PnS_Lecture_8#c0007",
+          "score": 0.7202,
+          "chars": 483
+        },
+        {
+          "id": "pns/PnS_Lecture_8#c0014",
+          "score": 0.7151,
+          "chars": 495
+        },
+        {
+          "id": "pns/PnS_Lecture_8#c0003",
+          "score": 0.7132,
+          "chars": 483
+        },
+        {
+          "id": "pns/PnS_Lecture_17#c0005",
+          "score": 0.7124,
+          "chars": 496
+        },
+        {
+          "id": "pns/PnS_Lecture_6#c0004",
+          "score": 0.7123,
+          "chars": 491
+        },
+        {
+          "id": "pns/PnS_Lecture_8#c0006",
+          "score": 0.7113,
+          "chars": 495
+        },
+        {
+          "id": "pns/PnS_Lecture_22#c0006",
+          "score": 0.7096,
+          "chars": 482
+        },
+        {
+          "id": "pns/PnS_Lecture_8#c0008",
+          "score": 0.7069,
+          "chars": 499
+        },
+        {
+          "id": "pns/PnS_Lecture_23#c0006",
+          "score": 0.7069,
+          "chars": 498
+        }
+      ]
+    },
+    {
+      "id": "pns-004",
+      "type": "formula",
+      "rank": 1,
+      "labels": [
+        "pns/PnS_Lecture_8#p15",
+        "pns/PnS_Lecture_8#p16"
+      ],
+      "retrieved": [
+        {
+          "id": "pns/PnS_Lecture_8#c0017",
+          "score": 0.7835,
+          "chars": 487
+        },
+        {
+          "id": "pns/PnS_Lecture_8#c0003",
+          "score": 0.7359,
+          "chars": 483
+        },
+        {
+          "id": "pns/PnS_Lecture_23#c0014",
+          "score": 0.7352,
+          "chars": 489
+        },
+        {
+          "id": "pns/PnS_Lecture_8#c0009",
+          "score": 0.7328,
+          "chars": 496
+        },
+        {
+          "id": "pns/PnS_Lecture_8#c0014",
+          "score": 0.7304,
+          "chars": 495
+        },
+        {
+          "id": "pns/PnS_Lecture_8#c0016",
+          "score": 0.7271,
+          "chars": 498
+        },
+        {
+          "id": "pns/PnS_Lecture_22#c0006",
+          "score": 0.726,
+          "chars": 482
+        },
+        {
+          "id": "pns/PnS_Lecture_20#c0010",
+          "score": 0.725,
+          "chars": 485
+        },
+        {
+          "id": "pns/PnS_Lecture_22#c0025",
+          "score": 0.724,
+          "chars": 499
+        },
+        {
+          "id": "pns/PnS_Lecture_8#c0006",
+          "score": 0.7216,
+          "chars": 495
+        }
+      ]
+    },
+    {
+      "id": "pns-005",
+      "type": "formula",
+      "rank": 1,
+      "labels": [
+        "pns/PnS_Lecture_8#p7",
+        "pns/PnS_Lecture_8#p10",
+        "pns/PnS_Lecture_8#p11",
+        "pns/PnS_Lecture_8#p12",
+        "pns/PnS_Lecture_8#p13",
+        "pns/PnS_Lecture_8#p14"
+      ],
+      "retrieved": [
+        {
+          "id": "pns/PnS_Lecture_8#c0008",
+          "score": 0.6929,
+          "chars": 499
+        },
+        {
+          "id": "pns/PnS_Lecture_8#c0010",
+          "score": 0.6909,
+          "chars": 492
+        },
+        {
+          "id": "pns/PnS_Lecture_8#c0012",
+          "score": 0.665,
+          "chars": 498
+        },
+        {
+          "id": "science/Science_11_-_Quantum_Mechanics#c0082",
+          "score": 0.6643,
+          "chars": 489
+        },
+        {
+          "id": "pns/PnS_Lecture_7#c0032",
+          "score": 0.663,
+          "chars": 491
+        },
+        {
+          "id": "science/Science_11_-_Quantum_Mechanics#c0068",
+          "score": 0.6602,
+          "chars": 499
+        },
+        {
+          "id": "pns/PnS_Lecture_8#c0009",
+          "score": 0.659,
+          "chars": 496
+        },
+        {
+          "id": "science/Science_11_-_Quantum_Mechanics#c0067",
+          "score": 0.6588,
+          "chars": 494
+        },
+        {
+          "id": "science/Science_11_-_Quantum_Mechanics#c0052",
+          "score": 0.6584,
+          "chars": 492
+        },
+        {
+          "id": "science/Science_12_-_Quantum_Theory_II#c0037",
+          "score": 0.6567,
+          "chars": 496
+        }
+      ]
+    },
+    {
+      "id": "pns-006",
+      "type": "formula",
+      "rank": 1,
+      "labels": [
+        "pns/PnS_Lecture_8#p39",
+        "pns/PnS_Lecture_8#p40",
+        "pns/PnS_Lecture_8#p41",
+        "pns/PnS_Lecture_8#p42",
+        "pns/PnS_Lecture_8#p43",
+        "pns/PnS_Lecture_8#p44",
+        "pns/PnS_Lecture_8#p45",
+        "pns/PnS_Lecture_8#p46",
+        "pns/PnS_Lecture_8#p37",
+        "pns/PnS_Lecture_8#p66",
+        "pns/PnS_Lecture_8#p67",
+        "pns/PnS_Lecture_19#p4"
+      ],
+      "retrieved": [
+        {
+          "id": "pns/PnS_Lecture_8#c0041",
+          "score": 0.798,
+          "chars": 498
+        },
+        {
+          "id": "pns/PnS_Lecture_8#c0040",
+          "score": 0.7975,
+          "chars": 499
+        },
+        {
+          "id": "pns/PnS_Lecture_19#c0005",
+          "score": 0.7831,
+          "chars": 490
+        },
+        {
+          "id": "pns/PnS_Lecture_10#c0008",
+          "score": 0.7694,
+          "chars": 498
+        },
+        {
+          "id": "pns/PnS_Lecture_8#c0037",
+          "score": 0.7601,
+          "chars": 499
+        },
+        {
+          "id": "pns/PnS_Lecture_8#c0042",
+          "score": 0.7571,
+          "chars": 498
+        },
+        {
+          "id": "pns/PnS_Lecture_8#c0043",
+          "score": 0.7557,
+          "chars": 497
+        },
+        {
+          "id": "pns/PnS_Lecture_8#c0048",
+          "score": 0.7541,
+          "chars": 497
+        },
+        {
+          "id": "pns/PnS_Lecture_8#c0038",
+          "score": 0.7472,
+          "chars": 495
+        },
+        {
+          "id": "pns/PnS_Lecture_8#c0045",
+          "score": 0.7464,
+          "chars": 495
+        }
+      ]
+    },
+    {
+      "id": "pns-007",
+      "type": "concept",
+      "rank": 1,
+      "labels": [
+        "pns/PnS_Lecture_10#p14",
+        "pns/PnS_Lecture_12#p3"
+      ],
+      "retrieved": [
+        {
+          "id": "pns/PnS_Lecture_12#c0003",
+          "score": 0.7424,
+          "chars": 497
+        },
+        {
+          "id": "pns/PnS_Lecture_19#c0000",
+          "score": 0.7146,
+          "chars": 495
+        },
+        {
+          "id": "pns/PnS_Lecture_10#c0001",
+          "score": 0.7035,
+          "chars": 498
+        },
+        {
+          "id": "pns/PnS_Lecture_12#c0002",
+          "score": 0.6921,
+          "chars": 488
+        },
+        {
+          "id": "pns/PnS_Lecture_17#c0005",
+          "score": 0.6741,
+          "chars": 496
+        },
+        {
+          "id": "pns/PnS_Lecture_7#c0010",
+          "score": 0.6694,
+          "chars": 495
+        },
+        {
+          "id": "pns/PnS_Lecture_10#c0009",
+          "score": 0.6664,
+          "chars": 493
+        },
+        {
+          "id": "pns/PnS_Lecture_3#c0012",
+          "score": 0.659,
+          "chars": 499
+        },
+        {
+          "id": "pns/PnS_Lecture_5#c0000",
+          "score": 0.6581,
+          "chars": 492
+        },
+        {
+          "id": "pns/PnS_Lecture_10#c0013",
+          "score": 0.6535,
+          "chars": 496
+        }
+      ]
+    },
+    {
+      "id": "pns-008",
+      "type": "concept",
+      "rank": 1,
+      "labels": [
+        "pns/PnS_Lecture_12#p17"
+      ],
+      "retrieved": [
+        {
+          "id": "pns/PnS_Lecture_12#c0017",
+          "score": 0.7941,
+          "chars": 496
+        },
+        {
+          "id": "pns/PnS_Lecture_7#c0048",
+          "score": 0.7587,
+          "chars": 483
+        },
+        {
+          "id": "pns/PnS_Lecture_7#c0047",
+          "score": 0.7579,
+          "chars": 497
+        },
+        {
+          "id": "pns/PnS_Lecture_7#c0049",
+          "score": 0.7557,
+          "chars": 499
+        },
+        {
+          "id": "pns/PnS_Lecture_7#c0044",
+          "score": 0.7466,
+          "chars": 493
+        },
+        {
+          "id": "pns/PnS_Lecture_13#c0005",
+          "score": 0.74,
+          "chars": 498
+        },
+        {
+          "id": "pns/PnS_Lecture_7#c0050",
+          "score": 0.7393,
+          "chars": 491
+        },
+        {
+          "id": "pns/PnS_Lecture_7#c0045",
+          "score": 0.737,
+          "chars": 499
+        },
+        {
+          "id": "pns/PnS_Lecture_11#c0008",
+          "score": 0.7366,
+          "chars": 495
+        },
+        {
+          "id": "pns/PnS_Lecture_12#c0016",
+          "score": 0.7353,
+          "chars": 496
+        }
+      ]
+    },
+    {
+      "id": "pns-009",
+      "type": "definition",
+      "rank": 1,
+      "labels": [
+        "pns/PnS_Lecture_14#p2"
+      ],
+      "retrieved": [
+        {
+          "id": "pns/PnS_Lecture_14#c0000",
+          "score": 0.8388,
+          "chars": 493
+        },
+        {
+          "id": "pns/PnS_Lecture_13#c0000",
+          "score": 0.6545,
+          "chars": 497
+        },
+        {
+          "id": "pns/PnS_Lecture_14#c0002",
+          "score": 0.6493,
+          "chars": 498
+        },
+        {
+          "id": "pns/PnS_Lecture_14#c0001",
+          "score": 0.6439,
+          "chars": 493
+        },
+        {
+          "id": "pns/PnS_Lecture_7#c0020",
+          "score": 0.6246,
+          "chars": 499
+        },
+        {
+          "id": "pns/PnS_Lecture_7#c0022",
+          "score": 0.6193,
+          "chars": 495
+        },
+        {
+          "id": "pns/PnS_Lecture_15#c0003",
+          "score": 0.6183,
+          "chars": 488
+        },
+        {
+          "id": "pns/PnS_Lecture_5#c0008",
+          "score": 0.6163,
+          "chars": 495
+        },
+        {
+          "id": "science/Science_06_-_Lagrangian_and_Hamiltonian_mechanics#c0037",
+          "score": 0.6158,
+          "chars": 498
+        },
+        {
+          "id": "pns/PnS_Lecture_8#c0051",
+          "score": 0.615,
+          "chars": 497
+        }
+      ]
+    },
+    {
+      "id": "pns-010",
+      "type": "concept",
+      "rank": 9,
+      "labels": [
+        "pns/PnS_Lecture_14#p11"
+      ],
+      "retrieved": [
+        {
+          "id": "pns/PnS_Lecture_14#c0006",
+          "score": 0.8042,
+          "chars": 497
+        },
+        {
+          "id": "pns/PnS_Lecture_15#c0000",
+          "score": 0.7984,
+          "chars": 497
+        },
+        {
+          "id": "pns/PnS_Lecture_15#c0003",
+          "score": 0.7927,
+          "chars": 488
+        },
+        {
+          "id": "pns/PnS_Lecture_14#c0007",
+          "score": 0.7606,
+          "chars": 496
+        },
+        {
+          "id": "pns/PnS_Lecture_15#c0002",
+          "score": 0.7483,
+          "chars": 497
+        },
+        {
+          "id": "pns/PnS_Lecture_14#c0008",
+          "score": 0.737,
+          "chars": 496
+        },
+        {
+          "id": "pns/PnS_Lecture_15#c0001",
+          "score": 0.7318,
+          "chars": 498
+        },
+        {
+          "id": "pns/PnS_Lecture_16#c0000",
+          "score": 0.7205,
+          "chars": 495
+        },
+        {
+          "id": "pns/PnS_Lecture_14#c0010",
+          "score": 0.7156,
+          "chars": 498
+        },
+        {
+          "id": "pns/PnS_Lecture_22#c0023",
+          "score": 0.714,
+          "chars": 494
+        }
+      ]
+    },
+    {
+      "id": "pns-011",
+      "type": "concept",
+      "rank": 1,
+      "labels": [
+        "pns/PnS_Lecture_16#p2",
+        "pns/PnS_Lecture_16#p3"
+      ],
+      "retrieved": [
+        {
+          "id": "pns/PnS_Lecture_16#c0002",
+          "score": 0.7979,
+          "chars": 494
+        },
+        {
+          "id": "pns/PnS_Lecture_16#c0004",
+          "score": 0.7888,
+          "chars": 498
+        },
+        {
+          "id": "pns/PnS_Lecture_16#c0000",
+          "score": 0.7689,
+          "chars": 495
+        },
+        {
+          "id": "pns/PnS_Lecture_16#c0001",
+          "score": 0.765,
+          "chars": 495
+        },
+        {
+          "id": "pns/PnS_Lecture_16#c0005",
+          "score": 0.7228,
+          "chars": 493
+        },
+        {
+          "id": "pns/PnS_Lecture_3#c0018",
+          "score": 0.6807,
+          "chars": 499
+        },
+        {
+          "id": "pns/PnS_Lecture_14#c0010",
+          "score": 0.6599,
+          "chars": 498
+        },
+        {
+          "id": "pns/PnS_Lecture_3#c0023",
+          "score": 0.6543,
+          "chars": 499
+        },
+        {
+          "id": "pns/PnS_Lecture_14#c0011",
+          "score": 0.6537,
+          "chars": 499
+        },
+        {
+          "id": "pns/PnS_Lecture_16#c0003",
+          "score": 0.6523,
+          "chars": 488
+        }
+      ]
+    },
+    {
+      "id": "pns-012",
+      "type": "definition",
+      "rank": 1,
+      "labels": [
+        "pns/PnS_Lecture_18#p8",
+        "pns/PnS_Lecture_18#p7",
+        "pns/PnS_Lecture_8#p18",
+        "pns/PnS_Lecture_8#p19",
+        "pns/PnS_Lecture_8#p20",
+        "pns/PnS_Lecture_8#p21",
+        "pns/PnS_Lecture_8#p23"
+      ],
+      "retrieved": [
+        {
+          "id": "pns/PnS_Lecture_8#c0023",
+          "score": 0.713,
+          "chars": 494
+        },
+        {
+          "id": "pns/PnS_Lecture_8#c0019",
+          "score": 0.6952,
+          "chars": 499
+        },
+        {
+          "id": "pns/PnS_Lecture_9#c0000",
+          "score": 0.688,
+          "chars": 498
+        },
+        {
+          "id": "pns/PnS_Lecture_8#c0026",
+          "score": 0.6865,
+          "chars": 497
+        },
+        {
+          "id": "science/Science_12_-_Quantum_Theory_II#c0081",
+          "score": 0.6847,
+          "chars": 491
+        },
+        {
+          "id": "pns/PnS_Lecture_8#c0025",
+          "score": 0.6775,
+          "chars": 497
+        },
+        {
+          "id": "pns/PnS_Lecture_8#c0018",
+          "score": 0.6773,
+          "chars": 498
+        },
+        {
+          "id": "pns/PnS_Lecture_8#c0024",
+          "score": 0.6686,
+          "chars": 477
+        },
+        {
+          "id": "science/Science_12_-_Quantum_Theory_II#c0026",
+          "score": 0.6634,
+          "chars": 494
+        },
+        {
+          "id": "science/Science_11_-_Quantum_Mechanics#c0046",
+          "score": 0.6632,
+          "chars": 495
+        }
+      ]
+    },
+    {
+      "id": "pns-013",
+      "type": "definition",
+      "rank": 1,
+      "labels": [
+        "pns/PnS_Lecture_22#p2",
+        "pns/PnS_Lecture_22#p4"
+      ],
+      "retrieved": [
+        {
+          "id": "pns/PnS_Lecture_22#c0002",
+          "score": 0.7808,
+          "chars": 494
+        },
+        {
+          "id": "pns/PnS_Lecture_22#c0001",
+          "score": 0.7566,
+          "chars": 488
+        },
+        {
+          "id": "pns/PnS_Lecture_22#c0005",
+          "score": 0.7533,
+          "chars": 494
+        },
+        {
+          "id": "pns/PnS_Lecture_22#c0003",
+          "score": 0.7379,
+          "chars": 498
+        },
+        {
+          "id": "pns/PnS_Lecture_7#c0053",
+          "score": 0.6956,
+          "chars": 459
+        },
+        {
+          "id": "pns/PnS_Lecture_3#c0007",
+          "score": 0.6869,
+          "chars": 499
+        },
+        {
+          "id": "pns/PnS_Lecture_18#c0000",
+          "score": 0.6746,
+          "chars": 499
+        },
+        {
+          "id": "pns/PnS_Lecture_7#c0052",
+          "score": 0.6744,
+          "chars": 498
+        },
+        {
+          "id": "science/Science_11_-_Quantum_Mechanics#c0026",
+          "score": 0.6728,
+          "chars": 497
+        },
+        {
+          "id": "pns/PnS_Lecture_7#c0051",
+          "score": 0.6707,
+          "chars": 495
+        }
+      ]
+    },
+    {
+      "id": "pns-014",
+      "type": "formula",
+      "rank": 1,
+      "labels": [
+        "pns/PnS_Lecture_21#p8",
+        "pns/PnS_Lecture_22#p1"
+      ],
+      "retrieved": [
+        {
+          "id": "pns/PnS_Lecture_22#c0000",
+          "score": 0.7813,
+          "chars": 497
+        },
+        {
+          "id": "pns/PnS_Lecture_22#c0007",
+          "score": 0.7766,
+          "chars": 486
+        },
+        {
+          "id": "pns/PnS_Lecture_21#c0009",
+          "score": 0.773,
+          "chars": 495
+        },
+        {
+          "id": "pns/PnS_Lecture_21#c0008",
+          "score": 0.7601,
+          "chars": 497
+        },
+        {
+          "id": "pns/PnS_Lecture_22#c0008",
+          "score": 0.7566,
+          "chars": 490
+        },
+        {
+          "id": "pns/PnS_Lecture_22#c0011",
+          "score": 0.7469,
+          "chars": 494
+        },
+        {
+          "id": "pns/PnS_Lecture_22#c0010",
+          "score": 0.741,
+          "chars": 498
+        },
+        {
+          "id": "pns/PnS_Lecture_21#c0006",
+          "score": 0.7296,
+          "chars": 490
+        },
+        {
+          "id": "pns/PnS_Lecture_22#c0012",
+          "score": 0.7274,
+          "chars": 483
+        },
+        {
+          "id": "pns/PnS_Lecture_22#c0006",
+          "score": 0.7187,
+          "chars": 482
+        }
+      ]
+    },
+    {
+      "id": "pns-015",
+      "type": "concept",
+      "rank": 1,
+      "labels": [
+        "pns/PnS_Lecture_22#p12",
+        "pns/PnS_Lecture_22#p11"
+      ],
+      "retrieved": [
+        {
+          "id": "pns/PnS_Lecture_22#c0014",
+          "score": 0.7651,
+          "chars": 496
+        },
+        {
+          "id": "pns/PnS_Lecture_22#c0013",
+          "score": 0.762,
+          "chars": 488
+        },
+        {
+          "id": "pns/PnS_Lecture_22#c0012",
+          "score": 0.7209,
+          "chars": 483
+        },
+        {
+          "id": "pns/PnS_Lecture_22#c0004",
+          "score": 0.7124,
+          "chars": 496
+        },
+        {
+          "id": "pns/PnS_Lecture_22#c0000",
+          "score": 0.7075,
+          "chars": 497
+        },
+        {
+          "id": "pns/PnS_Lecture_21#c0009",
+          "score": 0.7039,
+          "chars": 495
+        },
+        {
+          "id": "pns/PnS_Lecture_21#c0011",
+          "score": 0.6996,
+          "chars": 374
+        },
+        {
+          "id": "pns/PnS_Lecture_22#c0007",
+          "score": 0.6853,
+          "chars": 486
+        },
+        {
+          "id": "pns/PnS_Lecture_22#c0010",
+          "score": 0.6733,
+          "chars": 498
+        },
+        {
+          "id": "pns/PnS_Lecture_21#c0006",
+          "score": 0.6723,
+          "chars": 490
+        }
+      ]
+    },
+    {
+      "id": "pns-016",
+      "type": "formula",
+      "rank": 1,
+      "labels": [
+        "pns/PnS_Lecture_22#p17"
+      ],
+      "retrieved": [
+        {
+          "id": "pns/PnS_Lecture_22#c0020",
+          "score": 0.7351,
+          "chars": 492
+        },
+        {
+          "id": "pns/PnS_Lecture_23#c0018",
+          "score": 0.6915,
+          "chars": 496
+        },
+        {
+          "id": "pns/PnS_Lecture_22#c0016",
+          "score": 0.6901,
+          "chars": 496
+        },
+        {
+          "id": "pns/PnS_Lecture_22#c0026",
+          "score": 0.6865,
+          "chars": 358
+        },
+        {
+          "id": "osn/book/OSN_Textbook_-_Computer_Networking_A_Top-Down_Approach#c0853",
+          "score": 0.6752,
+          "chars": 796
+        },
+        {
+          "id": "pns/PnS_Lecture_22#c0022",
+          "score": 0.673,
+          "chars": 482
+        },
+        {
+          "id": "pns/PnS_Lecture_7#c0045",
+          "score": 0.671,
+          "chars": 499
+        },
+        {
+          "id": "pns/PnS_Lecture_7#c0050",
+          "score": 0.6675,
+          "chars": 491
+        },
+        {
+          "id": "pns/PnS_Lecture_23#c0022",
+          "score": 0.6666,
+          "chars": 496
+        },
+        {
+          "id": "pns/PnS_Lecture_22#c0014",
+          "score": 0.6632,
+          "chars": 496
+        }
+      ]
+    },
+    {
+      "id": "pns-017",
+      "type": "multi-slide",
+      "rank": 1,
+      "labels": [
+        "pns/PnS_Lecture_23#p20",
+        "pns/PnS_Lecture_24#p1"
+      ],
+      "retrieved": [
+        {
+          "id": "pns/PnS_Lecture_23#c0025",
+          "score": 0.7944,
+          "chars": 267
+        },
+        {
+          "id": "pns/PnS_Lecture_24#c0000",
+          "score": 0.7311,
+          "chars": 497
+        },
+        {
+          "id": "pns/PnS_Lecture_23#c0024",
+          "score": 0.6652,
+          "chars": 497
+        },
+        {
+          "id": "science/Science_11_-_Quantum_Mechanics#c0047",
+          "score": 0.6376,
+          "chars": 495
+        },
+        {
+          "id": "pns/PnS_Lecture_21#c0004",
+          "score": 0.6206,
+          "chars": 496
+        },
+        {
+          "id": "osn/book/OSTEP_22_Swapping_Policies#c0022",
+          "score": 0.6203,
+          "chars": 795
+        },
+        {
+          "id": "pns/PnS_Lecture_23#c0001",
+          "score": 0.6176,
+          "chars": 494
+        },
+        {
+          "id": "osn/OSN_Lecture_06_-_MLFQ_Scheduling#c0022",
+          "score": 0.6097,
+          "chars": 492
+        },
+        {
+          "id": "osn/book/OSTEP_27_Thread_API#c0020",
+          "score": 0.6088,
+          "chars": 785
+        },
+        {
+          "id": "science/Science_06_-_Lagrangian_and_Hamiltonian_mechanics#c0039",
+          "score": 0.6087,
+          "chars": 491
+        }
+      ]
+    },
+    {
+      "id": "pns-018",
+      "type": "concept",
+      "rank": 1,
+      "labels": [
+        "pns/PnS_Lecture_24#p2"
+      ],
+      "retrieved": [
+        {
+          "id": "pns/PnS_Lecture_24#c0001",
+          "score": 0.7841,
+          "chars": 488
+        },
+        {
+          "id": "pns/PnS_Lecture_22#c0014",
+          "score": 0.7316,
+          "chars": 496
+        },
+        {
+          "id": "pns/PnS_Lecture_24#c0000",
+          "score": 0.7288,
+          "chars": 497
+        },
+        {
+          "id": "pns/PnS_Lecture_24#c0002",
+          "score": 0.714,
+          "chars": 495
+        },
+        {
+          "id": "pns/PnS_Lecture_24#c0003",
+          "score": 0.7123,
+          "chars": 490
+        },
+        {
+          "id": "pns/PnS_Lecture_22#c0017",
+          "score": 0.6951,
+          "chars": 494
+        },
+        {
+          "id": "pns/PnS_Lecture_22#c0016",
+          "score": 0.6837,
+          "chars": 496
+        },
+        {
+          "id": "pns/PnS_Lecture_21#c0004",
+          "score": 0.6836,
+          "chars": 496
+        },
+        {
+          "id": "pns/PnS_Lecture_22#c0015",
+          "score": 0.6815,
+          "chars": 498
+        },
+        {
+          "id": "science/Science_03_-_Logistic_map#c0008",
+          "score": 0.6779,
+          "chars": 493
+        }
+      ]
+    },
+    {
+      "id": "osn-001",
+      "type": "definition",
+      "rank": 1,
+      "labels": [
+        "osn/OSN_Lecture_13_-_Smaller_Page_Tables_and_Beyond_Physical_Memory#p35",
+        "osn/OSN_Lecture_13_-_Smaller_Page_Tables_and_Beyond_Physical_Memory#p40",
+        "osn/book/OSTEP_21_Swapping_Mechanisms#p4"
+      ],
+      "retrieved": [
+        {
+          "id": "osn/book/OSTEP_21_Swapping_Mechanisms#c0011",
+          "score": 0.8663,
+          "chars": 799
+        },
+        {
+          "id": "osn/OSN_Lecture_13_-_Smaller_Page_Tables_and_Beyond_Physical_Memory#c0051",
+          "score": 0.8471,
+          "chars": 499
+        },
+        {
+          "id": "osn/book/OSTEP_21_Swapping_Mechanisms#c0012",
+          "score": 0.8457,
+          "chars": 796
+        },
+        {
+          "id": "osn/OSN_Lecture_13_-_Smaller_Page_Tables_and_Beyond_Physical_Memory#c0050",
+          "score": 0.8005,
+          "chars": 494
+        },
+        {
+          "id": "osn/book/OSTEP_21_Swapping_Mechanisms#c0014",
+          "score": 0.7703,
+          "chars": 796
+        },
+        {
+          "id": "osn/book/OSTEP_21_Swapping_Mechanisms#c0022",
+          "score": 0.7548,
+          "chars": 796
+        },
+        {
+          "id": "osn/book/OSTEP_18_Introduction_to_Paging#c0021",
+          "score": 0.7512,
+          "chars": 798
+        },
+        {
+          "id": "osn/book/OSTEP_22_Swapping_Policies#c0000",
+          "score": 0.7506,
+          "chars": 795
+        },
+        {
+          "id": "osn/book/OSTEP_21_Swapping_Mechanisms#c0010",
+          "score": 0.7445,
+          "chars": 793
+        },
+        {
+          "id": "osn/book/OSTEP_21_Swapping_Mechanisms#c0015",
+          "score": 0.7365,
+          "chars": 798
+        }
+      ]
+    },
+    {
+      "id": "osn-002",
+      "type": "concept",
+      "rank": 3,
+      "labels": [
+        "osn/OSN_Lecture_06_-_MLFQ_Scheduling#p25",
+        "osn/book/OSTEP_08_Multi-level_Feedback#p9",
+        "osn/book/OSTEP_08_Multi-level_Feedback#p10"
+      ],
+      "retrieved": [
+        {
+          "id": "osn/book/OSTEP_08_Multi-level_Feedback#c0007",
+          "score": 0.8027,
+          "chars": 799
+        },
+        {
+          "id": "osn/book/OSTEP_08_Multi-level_Feedback#c0004",
+          "score": 0.7988,
+          "chars": 799
+        },
+        {
+          "id": "osn/book/OSTEP_08_Multi-level_Feedback#c0030",
+          "score": 0.7969,
+          "chars": 796
+        },
+        {
+          "id": "osn/book/OSTEP_08_Multi-level_Feedback#c0005",
+          "score": 0.7932,
+          "chars": 793
+        },
+        {
+          "id": "osn/book/OSTEP_08_Multi-level_Feedback#c0003",
+          "score": 0.7913,
+          "chars": 798
+        },
+        {
+          "id": "osn/book/OSTEP_08_Multi-level_Feedback#c0029",
+          "score": 0.785,
+          "chars": 791
+        },
+        {
+          "id": "osn/book/OSTEP_08_Multi-level_Feedback#c0028",
+          "score": 0.7838,
+          "chars": 797
+        },
+        {
+          "id": "osn/book/OSTEP_08_Multi-level_Feedback#c0006",
+          "score": 0.7828,
+          "chars": 797
+        },
+        {
+          "id": "osn/OSN_Lecture_06_-_MLFQ_Scheduling#c0005",
+          "score": 0.7646,
+          "chars": 491
+        },
+        {
+          "id": "osn/OSN_Lecture_06_-_MLFQ_Scheduling#c0004",
+          "score": 0.7595,
+          "chars": 498
+        }
+      ]
+    },
+    {
+      "id": "osn-003",
+      "type": "definition",
+      "rank": 2,
+      "labels": [
+        "osn/OSN_Lecture_09_-_Transport_Layer#p11",
+        "osn/OSN_Lecture_09_-_Transport_Layer#p12",
+        "osn/book/OSN_Textbook_-_Computer_Networking_A_Top-Down_Approach#p231",
+        "osn/book/OSN_Textbook_-_Computer_Networking_A_Top-Down_Approach#p233"
+      ],
+      "retrieved": [
+        {
+          "id": "osn/book/OSN_Textbook_-_Computer_Networking_A_Top-Down_Approach#c0372",
+          "score": 0.7944,
+          "chars": 791
+        },
+        {
+          "id": "osn/book/OSN_Textbook_-_Computer_Networking_A_Top-Down_Approach#c0719",
+          "score": 0.7688,
+          "chars": 797
+        },
+        {
+          "id": "osn/book/OSN_Textbook_-_Computer_Networking_A_Top-Down_Approach#c0731",
+          "score": 0.7685,
+          "chars": 798
+        },
+        {
+          "id": "osn/book/OSN_Textbook_-_Computer_Networking_A_Top-Down_Approach#c0371",
+          "score": 0.7619,
+          "chars": 796
+        },
+        {
+          "id": "osn/book/OSN_Textbook_-_Computer_Networking_A_Top-Down_Approach#c0727",
+          "score": 0.7618,
+          "chars": 796
+        },
+        {
+          "id": "osn/book/OSTEP_48_Distributed_Systems#c0038",
+          "score": 0.7554,
+          "chars": 792
+        },
+        {
+          "id": "osn/OSN_Lecture_09_-_Transport_Layer#c0007",
+          "score": 0.7516,
+          "chars": 497
+        },
+        {
+          "id": "osn/book/OSN_Textbook_-_Computer_Networking_A_Top-Down_Approach#c0612",
+          "score": 0.7457,
+          "chars": 795
+        },
+        {
+          "id": "osn/book/OSN_Textbook_-_Computer_Networking_A_Top-Down_Approach#c0722",
+          "score": 0.7442,
+          "chars": 793
+        },
+        {
+          "id": "osn/book/OSN_Textbook_-_Computer_Networking_A_Top-Down_Approach#c0732",
+          "score": 0.7389,
+          "chars": 793
+        }
+      ]
+    },
+    {
+      "id": "osn-004",
+      "type": "comparison",
+      "rank": 2,
+      "labels": [
+        "osn/OSN_Lecture_11_-_Address_Translation_and_Segmentation#p37",
+        "osn/OSN_Lecture_11_-_Address_Translation_and_Segmentation#p38",
+        "osn/book/OSTEP_16_Segmentation#p5",
+        "osn/book/OSTEP_16_Segmentation#p6"
+      ],
+      "retrieved": [
+        {
+          "id": "osn/book/OSTEP_16_Segmentation#c0008",
+          "score": 0.8058,
+          "chars": 794
+        },
+        {
+          "id": "osn/book/OSTEP_16_Segmentation#c0013",
+          "score": 0.7997,
+          "chars": 796
+        },
+        {
+          "id": "osn/book/OSTEP_16_Segmentation#c0022",
+          "score": 0.7832,
+          "chars": 796
+        },
+        {
+          "id": "osn/book/OSTEP_16_Segmentation#c0002",
+          "score": 0.7758,
+          "chars": 793
+        },
+        {
+          "id": "osn/book/OSTEP_16_Segmentation#c0009",
+          "score": 0.7748,
+          "chars": 798
+        },
+        {
+          "id": "osn/OSN_Lecture_11_-_Address_Translation_and_Segmentation#c0031",
+          "score": 0.7729,
+          "chars": 498
+        },
+        {
+          "id": "osn/book/OSTEP_16_Segmentation#c0030",
+          "score": 0.7672,
+          "chars": 795
+        },
+        {
+          "id": "osn/book/OSTEP_16_Segmentation#c0017",
+          "score": 0.7652,
+          "chars": 796
+        },
+        {
+          "id": "osn/book/OSTEP_16_Segmentation#c0036",
+          "score": 0.7573,
+          "chars": 794
+        },
+        {
+          "id": "osn/book/OSTEP_16_Segmentation#c0023",
+          "score": 0.7557,
+          "chars": 799
+        }
+      ]
+    },
+    {
+      "id": "osn-005",
+      "type": "concept",
+      "rank": 1,
+      "labels": [
+        "osn/OSN_Lecture_01_-_Introduction_to_OS#p21",
+        "osn/OSN_Lecture_04_-_Limited_Direct_Execution#p6",
+        "osn/book/OSTEP_02_Introduction#p13",
+        "osn/book/OSTEP_06_Direct_Execution#p3",
+        "osn/book/OSTEP_06_Direct_Execution#p14"
+      ],
+      "retrieved": [
+        {
+          "id": "osn/book/OSTEP_02_Introduction#c0041",
+          "score": 0.7677,
+          "chars": 788
+        },
+        {
+          "id": "osn/OSN_Lecture_01_-_Introduction_to_OS#c0015",
+          "score": 0.753,
+          "chars": 496
+        },
+        {
+          "id": "osn/book/OSTEP_02_Introduction#c0042",
+          "score": 0.7325,
+          "chars": 794
+        },
+        {
+          "id": "osn/book/OSTEP_06_Direct_Execution#c0005",
+          "score": 0.7322,
+          "chars": 793
+        },
+        {
+          "id": "osn/book/OSTEP_02_Introduction#c0005",
+          "score": 0.7306,
+          "chars": 794
+        },
+        {
+          "id": "osn/OSN_Lecture_01_-_Introduction_to_OS#c0016",
+          "score": 0.7209,
+          "chars": 498
+        },
+        {
+          "id": "osn/book/OSTEP_06_Direct_Execution#c0009",
+          "score": 0.7174,
+          "chars": 792
+        },
+        {
+          "id": "osn/OSN_Lecture_01_-_Introduction_to_OS#c0007",
+          "score": 0.7085,
+          "chars": 499
+        },
+        {
+          "id": "osn/book/OSTEP_06_Direct_Execution#c0008",
+          "score": 0.7008,
+          "chars": 797
+        },
+        {
+          "id": "osn/book/OSTEP_06_Direct_Execution#c0024",
+          "score": 0.6991,
+          "chars": 796
+        }
+      ]
+    },
+    {
+      "id": "osn-006",
+      "type": "concept",
+      "rank": 3,
+      "labels": [
+        "osn/OSN_Lecture_04_-_Limited_Direct_Execution#p5",
+        "osn/OSN_Lecture_04_-_Limited_Direct_Execution#p10",
+        "osn/OSN_Lecture_01_-_Introduction_to_OS#p22",
+        "osn/book/OSTEP_06_Direct_Execution#p14",
+        "osn/book/OSTEP_06_Direct_Execution#p4",
+        "osn/book/OSTEP_A2_Virtual_Machines#p4"
+      ],
+      "retrieved": [
+        {
+          "id": "osn/OSN_Lecture_04_-_Limited_Direct_Execution#c0014",
+          "score": 0.7894,
+          "chars": 498
+        },
+        {
+          "id": "osn/book/OSTEP_06_Direct_Execution#c0021",
+          "score": 0.7858,
+          "chars": 798
+        },
+        {
+          "id": "osn/book/OSTEP_A2_Virtual_Machines#c0014",
+          "score": 0.7783,
+          "chars": 796
+        },
+        {
+          "id": "osn/book/OSTEP_06_Direct_Execution#c0035",
+          "score": 0.7746,
+          "chars": 794
+        },
+        {
+          "id": "osn/OSN_Lecture_04_-_Limited_Direct_Execution#c0009",
+          "score": 0.7743,
+          "chars": 498
+        },
+        {
+          "id": "osn/book/OSTEP_06_Direct_Execution#c0025",
+          "score": 0.7725,
+          "chars": 798
+        },
+        {
+          "id": "osn/book/OSTEP_A2_Virtual_Machines#c0015",
+          "score": 0.7663,
+          "chars": 798
+        },
+        {
+          "id": "osn/OSN_Lecture_04_-_Limited_Direct_Execution#c0003",
+          "score": 0.7662,
+          "chars": 497
+        },
+        {
+          "id": "osn/OSN_Lecture_01_-_Introduction_to_OS#c0016",
+          "score": 0.7653,
+          "chars": 498
+        },
+        {
+          "id": "osn/book/OSTEP_02_Introduction#c0043",
+          "score": 0.7623,
+          "chars": 798
+        }
+      ]
+    },
+    {
+      "id": "osn-007",
+      "type": "definition",
+      "rank": 1,
+      "labels": [
+        "osn/OSN_Lecture_08_-_Networks_Introduction#p29",
+        "osn/book/OSN_Textbook_-_Computer_Networking_A_Top-Down_Approach#p80"
+      ],
+      "retrieved": [
+        {
+          "id": "osn/book/OSN_Textbook_-_Computer_Networking_A_Top-Down_Approach#c0245",
+          "score": 0.8285,
+          "chars": 797
+        },
+        {
+          "id": "osn/book/OSN_Textbook_-_Computer_Networking_A_Top-Down_Approach#c0244",
+          "score": 0.771,
+          "chars": 797
+        },
+        {
+          "id": "osn/OSN_Lecture_08_-_Networks_Introduction#c0028",
+          "score": 0.7615,
+          "chars": 498
+        },
+        {
+          "id": "osn/OSN_Lecture_08_-_Networks_Introduction#c0019",
+          "score": 0.7548,
+          "chars": 497
+        },
+        {
+          "id": "osn/OSN_Lecture_08_-_Networks_Introduction#c0026",
+          "score": 0.7383,
+          "chars": 497
+        },
+        {
+          "id": "osn/book/OSN_Textbook_-_Computer_Networking_A_Top-Down_Approach#c0243",
+          "score": 0.6977,
+          "chars": 797
+        },
+        {
+          "id": "osn/OSN_Lecture_08_-_Networks_Introduction#c0029",
+          "score": 0.6797,
+          "chars": 494
+        },
+        {
+          "id": "osn/OSN_Lecture_08_-_Networks_Introduction#c0018",
+          "score": 0.6695,
+          "chars": 494
+        },
+        {
+          "id": "osn/OSN_Lecture_01_-_Introduction_to_OS#c0007",
+          "score": 0.6622,
+          "chars": 499
+        },
+        {
+          "id": "osn/book/OSN_Textbook_-_Computer_Networking_A_Top-Down_Approach#c2511",
+          "score": 0.6592,
+          "chars": 794
+        }
+      ]
+    },
+    {
+      "id": "osn-008",
+      "type": "concept",
+      "rank": 1,
+      "labels": [
+        "osn/OSN_Lecture_19_-_File_System_Implementation#p24",
+        "osn/OSN_Lecture_19_-_File_System_Implementation#p29",
+        "osn/book/OSTEP_40_File_System_Implementation#p14",
+        "osn/book/OSTEP_40_File_System_Implementation#p15"
+      ],
+      "retrieved": [
+        {
+          "id": "osn/book/OSTEP_40_File_System_Implementation#c0048",
+          "score": 0.7848,
+          "chars": 794
+        },
+        {
+          "id": "osn/OSN_Lecture_19_-_File_System_Implementation#c0029",
+          "score": 0.7838,
+          "chars": 497
+        },
+        {
+          "id": "osn/book/OSTEP_40_File_System_Implementation#c0053",
+          "score": 0.7795,
+          "chars": 796
+        },
+        {
+          "id": "osn/book/OSTEP_40_File_System_Implementation#c0057",
+          "score": 0.774,
+          "chars": 798
+        },
+        {
+          "id": "osn/book/OSTEP_43_LFS#c0000",
+          "score": 0.7678,
+          "chars": 795
+        },
+        {
+          "id": "osn/book/OSTEP_40_File_System_Implementation#c0047",
+          "score": 0.7571,
+          "chars": 796
+        },
+        {
+          "id": "osn/book/OSTEP_23_Complete_VM_Systems#c0044",
+          "score": 0.7554,
+          "chars": 787
+        },
+        {
+          "id": "osn/book/OSTEP_40_File_System_Implementation#c0062",
+          "score": 0.7502,
+          "chars": 796
+        },
+        {
+          "id": "osn/book/OSTEP_40_File_System_Implementation#c0055",
+          "score": 0.7394,
+          "chars": 797
+        },
+        {
+          "id": "osn/book/OSTEP_43_LFS#c0047",
+          "score": 0.7387,
+          "chars": 797
+        }
+      ]
+    },
+    {
+      "id": "osn-009",
+      "type": "definition",
+      "rank": 1,
+      "labels": [
+        "osn/OSN_Lecture_15_-_Introduction_to_Locks#p15",
+        "osn/book/OSTEP_28_Locks#p6",
+        "osn/book/OSTEP_28_Locks#p7",
+        "osn/book/OSTEP_28_Locks#p8"
+      ],
+      "retrieved": [
+        {
+          "id": "osn/book/OSTEP_28_Locks#c0019",
+          "score": 0.8137,
+          "chars": 798
+        },
+        {
+          "id": "osn/book/OSTEP_28_Locks#c0024",
+          "score": 0.7849,
+          "chars": 794
+        },
+        {
+          "id": "osn/book/OSTEP_28_Locks#c0023",
+          "score": 0.7638,
+          "chars": 799
+        },
+        {
+          "id": "osn/book/OSTEP_28_Locks#c0077",
+          "score": 0.7529,
+          "chars": 521
+        },
+        {
+          "id": "osn/book/OSTEP_28_Locks#c0033",
+          "score": 0.734,
+          "chars": 799
+        },
+        {
+          "id": "osn/OSN_Lecture_15_-_Introduction_to_Locks#c0022",
+          "score": 0.7,
+          "chars": 496
+        },
+        {
+          "id": "osn/book/OSTEP_00c_TOC#c0022",
+          "score": 0.6988,
+          "chars": 799
+        },
+        {
+          "id": "osn/book/OSTEP_28_Locks#c0026",
+          "score": 0.6977,
+          "chars": 797
+        },
+        {
+          "id": "osn/OSN_Lecture_15_-_Introduction_to_Locks#c0021",
+          "score": 0.6968,
+          "chars": 496
+        },
+        {
+          "id": "osn/book/OSTEP_28_Locks#c0032",
+          "score": 0.6884,
+          "chars": 799
+        }
+      ]
+    },
+    {
+      "id": "osn-010",
+      "type": "concept",
+      "rank": 1,
+      "labels": [
+        "osn/OSN_Lecture_18_-_Files_and_Directories#p16",
+        "osn/book/OSTEP_39_Files_and_Directories#p14",
+        "osn/book/OSTEP_39_Files_and_Directories#p15",
+        "osn/book/OSTEP_40_File_System_Implementation#p6"
+      ],
+      "retrieved": [
+        {
+          "id": "osn/book/OSTEP_39_Files_and_Directories#c0045",
+          "score": 0.7824,
+          "chars": 795
+        },
+        {
+          "id": "osn/book/OSTEP_40_File_System_Implementation#c0017",
+          "score": 0.7658,
+          "chars": 796
+        },
+        {
+          "id": "osn/book/OSTEP_39_Files_and_Directories#c0043",
+          "score": 0.7502,
+          "chars": 799
+        },
+        {
+          "id": "osn/book/OSTEP_39_Files_and_Directories#c0044",
+          "score": 0.7463,
+          "chars": 789
+        },
+        {
+          "id": "osn/OSN_Lecture_18_-_Files_and_Directories#c0020",
+          "score": 0.7301,
+          "chars": 498
+        },
+        {
+          "id": "osn/book/OSTEP_40_File_System_Implementation#c0031",
+          "score": 0.7196,
+          "chars": 797
+        },
+        {
+          "id": "osn/book/OSTEP_40_File_System_Implementation#c0006",
+          "score": 0.7157,
+          "chars": 798
+        },
+        {
+          "id": "osn/book/OSTEP_39_Files_and_Directories#c0012",
+          "score": 0.7121,
+          "chars": 795
+        },
+        {
+          "id": "osn/OSN_Lecture_18_-_Files_and_Directories#c0018",
+          "score": 0.7118,
+          "chars": 495
+        },
+        {
+          "id": "osn/book/OSTEP_49_NFS#c0063",
+          "score": 0.7082,
+          "chars": 793
+        }
+      ]
+    },
+    {
+      "id": "osn-011",
+      "type": "definition",
+      "rank": 1,
+      "labels": [
+        "osn/OSN_Lecture_10_-_Address_Space_and_Memory_API#p21",
+        "osn/OSN_Lecture_10_-_Address_Space_and_Memory_API#p24",
+        "osn/book/OSTEP_14_Memory_API#p6",
+        "osn/book/OSTEP_14_Memory_API#p7"
+      ],
+      "retrieved": [
+        {
+          "id": "osn/book/OSTEP_14_Memory_API#c0022",
+          "score": 0.7667,
+          "chars": 797
+        },
+        {
+          "id": "osn/book/OSTEP_14_Memory_API#c0010",
+          "score": 0.76,
+          "chars": 793
+        },
+        {
+          "id": "osn/OSN_Lecture_10_-_Address_Space_and_Memory_API#c0021",
+          "score": 0.7567,
+          "chars": 497
+        },
+        {
+          "id": "osn/OSN_Lecture_10_-_Address_Space_and_Memory_API#c0014",
+          "score": 0.7502,
+          "chars": 493
+        },
+        {
+          "id": "osn/book/OSTEP_14_Memory_API#c0023",
+          "score": 0.7383,
+          "chars": 793
+        },
+        {
+          "id": "osn/OSN_Lecture_10_-_Address_Space_and_Memory_API#c0018",
+          "score": 0.7375,
+          "chars": 489
+        },
+        {
+          "id": "osn/OSN_Lecture_10_-_Address_Space_and_Memory_API#c0016",
+          "score": 0.7327,
+          "chars": 497
+        },
+        {
+          "id": "osn/OSN_Lecture_10_-_Address_Space_and_Memory_API#c0017",
+          "score": 0.7322,
+          "chars": 498
+        },
+        {
+          "id": "osn/book/OSTEP_14_Memory_API#c0018",
+          "score": 0.7283,
+          "chars": 797
+        },
+        {
+          "id": "osn/book/OSTEP_14_Memory_API#c0019",
+          "score": 0.7282,
+          "chars": 798
+        }
+      ]
+    },
+    {
+      "id": "osn-012",
+      "type": "concept",
+      "rank": 2,
+      "labels": [
+        "osn/OSN_Lecture_07_-_CFS_and_Multiprocessor_Scheduling#p21",
+        "osn/book/OSTEP_10_Multi-CPU_Scheduling#p6"
+      ],
+      "retrieved": [
+        {
+          "id": "osn/book/OSTEP_07_CPU_Scheduling#c0027",
+          "score": 0.7942,
+          "chars": 795
+        },
+        {
+          "id": "osn/book/OSTEP_10_Multi-CPU_Scheduling#c0019",
+          "score": 0.7912,
+          "chars": 798
+        },
+        {
+          "id": "osn/OSN_Lecture_07_-_CFS_and_Multiprocessor_Scheduling#c0029",
+          "score": 0.7876,
+          "chars": 498
+        },
+        {
+          "id": "osn/book/OSTEP_10_Multi-CPU_Scheduling#c0015",
+          "score": 0.78,
+          "chars": 797
+        },
+        {
+          "id": "osn/book/OSTEP_07_CPU_Scheduling#c0030",
+          "score": 0.77,
+          "chars": 797
+        },
+        {
+          "id": "osn/book/OSTEP_10_Multi-CPU_Scheduling#c0024",
+          "score": 0.7681,
+          "chars": 798
+        },
+        {
+          "id": "osn/book/OSTEP_10_Multi-CPU_Scheduling#c0043",
+          "score": 0.7677,
+          "chars": 695
+        },
+        {
+          "id": "osn/book/OSTEP_05_Process_API#c0007",
+          "score": 0.7673,
+          "chars": 795
+        },
+        {
+          "id": "osn/book/OSTEP_10_Multi-CPU_Scheduling#c0025",
+          "score": 0.7657,
+          "chars": 792
+        },
+        {
+          "id": "osn/OSN_Lecture_07_-_CFS_and_Multiprocessor_Scheduling#c0024",
+          "score": 0.7622,
+          "chars": 493
+        }
+      ]
+    },
+    {
+      "id": "osn-013",
+      "type": "concept",
+      "rank": 1,
+      "labels": [
+        "osn/book/OSTEP_31_Semaphores#p15",
+        "osn/book/OSTEP_31_Semaphores#p16",
+        "osn/OSN_Lecture_17_-_Semaphores#p23",
+        "osn/OSN_Lecture_17_-_Semaphores#p29"
+      ],
+      "retrieved": [
+        {
+          "id": "osn/book/OSTEP_31_Semaphores#c0042",
+          "score": 0.8038,
+          "chars": 797
+        },
+        {
+          "id": "osn/book/OSTEP_31_Semaphores#c0040",
+          "score": 0.786,
+          "chars": 796
+        },
+        {
+          "id": "osn/book/OSTEP_31_Semaphores#c0039",
+          "score": 0.7639,
+          "chars": 798
+        },
+        {
+          "id": "osn/book/OSTEP_31_Semaphores#c0043",
+          "score": 0.7554,
+          "chars": 798
+        },
+        {
+          "id": "osn/book/OSTEP_31_Semaphores#c0038",
+          "score": 0.743,
+          "chars": 796
+        },
+        {
+          "id": "osn/OSN_Lecture_17_-_Semaphores#c0031",
+          "score": 0.7291,
+          "chars": 494
+        },
+        {
+          "id": "osn/book/OSTEP_31_Semaphores#c0041",
+          "score": 0.7269,
+          "chars": 793
+        },
+        {
+          "id": "osn/book/OSTEP_31_Semaphores#c0044",
+          "score": 0.7199,
+          "chars": 795
+        },
+        {
+          "id": "osn/OSN_Lecture_17_-_Semaphores#c0029",
+          "score": 0.7157,
+          "chars": 498
+        },
+        {
+          "id": "osn/book/OSTEP_31_Semaphores#c0037",
+          "score": 0.6988,
+          "chars": 799
+        }
+      ]
+    },
+    {
+      "id": "osn-014",
+      "type": "definition",
+      "rank": 1,
+      "labels": [
+        "osn/book/OSTEP_08_Multi-level_Feedback#p3",
+        "osn/book/OSTEP_08_Multi-level_Feedback#p4",
+        "osn/OSN_Lecture_06_-_MLFQ_Scheduling#p8"
+      ],
+      "retrieved": [
+        {
+          "id": "osn/book/OSTEP_08_Multi-level_Feedback#c0007",
+          "score": 0.8812,
+          "chars": 799
+        },
+        {
+          "id": "osn/book/OSTEP_08_Multi-level_Feedback#c0029",
+          "score": 0.8374,
+          "chars": 791
+        },
+        {
+          "id": "osn/book/OSTEP_08_Multi-level_Feedback#c0009",
+          "score": 0.8371,
+          "chars": 789
+        },
+        {
+          "id": "osn/book/OSTEP_08_Multi-level_Feedback#c0004",
+          "score": 0.8267,
+          "chars": 799
+        },
+        {
+          "id": "osn/book/OSTEP_08_Multi-level_Feedback#c0005",
+          "score": 0.8155,
+          "chars": 793
+        },
+        {
+          "id": "osn/book/OSTEP_08_Multi-level_Feedback#c0010",
+          "score": 0.8052,
+          "chars": 796
+        },
+        {
+          "id": "osn/book/OSTEP_08_Multi-level_Feedback#c0026",
+          "score": 0.8033,
+          "chars": 796
+        },
+        {
+          "id": "osn/OSN_Lecture_06_-_MLFQ_Scheduling#c0007",
+          "score": 0.8029,
+          "chars": 490
+        },
+        {
+          "id": "osn/book/OSTEP_08_Multi-level_Feedback#c0012",
+          "score": 0.7947,
+          "chars": 788
+        },
+        {
+          "id": "osn/book/OSTEP_08_Multi-level_Feedback#c0030",
+          "score": 0.794,
+          "chars": 796
+        }
+      ]
+    },
+    {
+      "id": "osn-015",
+      "type": "calculation",
+      "rank": 1,
+      "labels": [
+        "osn/book/OSTEP_07_CPU_Scheduling#p3",
+        "osn/book/OSTEP_07_CPU_Scheduling#p4",
+        "osn/OSN_Lecture_05_-_Scheduling#p10"
+      ],
+      "retrieved": [
+        {
+          "id": "osn/book/OSTEP_07_CPU_Scheduling#c0006",
+          "score": 0.8468,
+          "chars": 799
+        },
+        {
+          "id": "osn/OSN_Lecture_05_-_Scheduling#c0006",
+          "score": 0.8307,
+          "chars": 498
+        },
+        {
+          "id": "osn/book/OSTEP_07_CPU_Scheduling#c0007",
+          "score": 0.8218,
+          "chars": 798
+        },
+        {
+          "id": "osn/book/OSTEP_07_CPU_Scheduling#c0008",
+          "score": 0.802,
+          "chars": 798
+        },
+        {
+          "id": "osn/OSN_Lecture_05_-_Scheduling#c0008",
+          "score": 0.7831,
+          "chars": 499
+        },
+        {
+          "id": "osn/book/OSTEP_07_CPU_Scheduling#c0014",
+          "score": 0.7776,
+          "chars": 797
+        },
+        {
+          "id": "osn/OSN_Lecture_05_-_Scheduling#c0009",
+          "score": 0.7625,
+          "chars": 494
+        },
+        {
+          "id": "osn/book/OSTEP_07_CPU_Scheduling#c0013",
+          "score": 0.7462,
+          "chars": 797
+        },
+        {
+          "id": "osn/OSN_Lecture_05_-_Scheduling#c0011",
+          "score": 0.7437,
+          "chars": 496
+        },
+        {
+          "id": "osn/book/OSTEP_07_CPU_Scheduling#c0038",
+          "score": 0.7406,
+          "chars": 592
+        }
+      ]
+    },
+    {
+      "id": "osn-016",
+      "type": "concept",
+      "rank": 1,
+      "labels": [
+        "osn/book/OSTEP_55_Access_Control#p5",
+        "osn/book/OSTEP_55_Access_Control#p6",
+        "osn/book/OSTEP_55_Access_Control#p7"
+      ],
+      "retrieved": [
+        {
+          "id": "osn/book/OSTEP_55_Access_Control#c0025",
+          "score": 0.7695,
+          "chars": 794
+        },
+        {
+          "id": "osn/book/OSTEP_55_Access_Control#c0024",
+          "score": 0.7595,
+          "chars": 799
+        },
+        {
+          "id": "osn/book/OSTEP_39_Files_and_Directories#c0070",
+          "score": 0.7488,
+          "chars": 799
+        },
+        {
+          "id": "osn/book/OSTEP_55_Access_Control#c0026",
+          "score": 0.7427,
+          "chars": 799
+        },
+        {
+          "id": "osn/book/OSTEP_40_File_System_Implementation#c0018",
+          "score": 0.7425,
+          "chars": 798
+        },
+        {
+          "id": "osn/book/OSTEP_00c_TOC#c0033",
+          "score": 0.7419,
+          "chars": 798
+        },
+        {
+          "id": "osn/book/OSTEP_39_Files_and_Directories#c0084",
+          "score": 0.74,
+          "chars": 795
+        },
+        {
+          "id": "osn/book/OSTEP_39_Files_and_Directories#c0003",
+          "score": 0.74,
+          "chars": 799
+        },
+        {
+          "id": "osn/book/OSTEP_39_Files_and_Directories#c0069",
+          "score": 0.7384,
+          "chars": 796
+        },
+        {
+          "id": "osn/book/OSTEP_39_Files_and_Directories#c0046",
+          "score": 0.7371,
+          "chars": 799
+        }
+      ]
+    },
+    {
+      "id": "osn-017",
+      "type": "calculation",
+      "rank": 2,
+      "labels": [
+        "osn/book/OSTEP_18_Introduction_to_Paging#p4",
+        "osn/book/OSTEP_18_Introduction_to_Paging#p5",
+        "osn/OSN_Lecture_12_-_Paging_and_TLB#p11"
+      ],
+      "retrieved": [
+        {
+          "id": "osn/OSN_Lecture_12_-_Paging_and_TLB#c0005",
+          "score": 0.8451,
+          "chars": 497
+        },
+        {
+          "id": "osn/book/OSTEP_18_Introduction_to_Paging#c0009",
+          "score": 0.8316,
+          "chars": 796
+        },
+        {
+          "id": "osn/book/OSTEP_18_Introduction_to_Paging#c0006",
+          "score": 0.8201,
+          "chars": 797
+        },
+        {
+          "id": "osn/book/OSTEP_18_Introduction_to_Paging#c0030",
+          "score": 0.8109,
+          "chars": 794
+        },
+        {
+          "id": "osn/OSN_Lecture_12_-_Paging_and_TLB#c0009",
+          "score": 0.8082,
+          "chars": 498
+        },
+        {
+          "id": "osn/book/OSTEP_18_Introduction_to_Paging#c0010",
+          "score": 0.8073,
+          "chars": 797
+        },
+        {
+          "id": "osn/OSN_Lecture_13_-_Smaller_Page_Tables_and_Beyond_Physical_Memory#c0003",
+          "score": 0.807,
+          "chars": 499
+        },
+        {
+          "id": "osn/OSN_Lecture_12_-_Paging_and_TLB#c0008",
+          "score": 0.8046,
+          "chars": 499
+        },
+        {
+          "id": "osn/book/OSTEP_18_Introduction_to_Paging#c0022",
+          "score": 0.8042,
+          "chars": 797
+        },
+        {
+          "id": "osn/book/OSTEP_18_Introduction_to_Paging#c0008",
+          "score": 0.8025,
+          "chars": 793
+        }
+      ]
+    },
+    {
+      "id": "osn-018",
+      "type": "calculation",
+      "rank": 1,
+      "labels": [
+        "osn/book/OSTEP_18_Introduction_to_Paging#p5",
+        "osn/book/OSTEP_18_Introduction_to_Paging#p6",
+        "osn/book/OSTEP_20_Advanced_Page_Tables#p1",
+        "osn/OSN_Lecture_12_-_Paging_and_TLB#p12",
+        "osn/OSN_Lecture_13_-_Smaller_Page_Tables_and_Beyond_Physical_Memory#p4"
+      ],
+      "retrieved": [
+        {
+          "id": "osn/OSN_Lecture_13_-_Smaller_Page_Tables_and_Beyond_Physical_Memory#c0003",
+          "score": 0.8569,
+          "chars": 499
+        },
+        {
+          "id": "osn/OSN_Lecture_13_-_Smaller_Page_Tables_and_Beyond_Physical_Memory#c0002",
+          "score": 0.8396,
+          "chars": 499
+        },
+        {
+          "id": "osn/book/OSTEP_20_Advanced_Page_Tables#c0002",
+          "score": 0.8261,
+          "chars": 794
+        },
+        {
+          "id": "osn/OSN_Lecture_12_-_Paging_and_TLB#c0014",
+          "score": 0.8155,
+          "chars": 498
+        },
+        {
+          "id": "osn/book/OSTEP_20_Advanced_Page_Tables#c0000",
+          "score": 0.8129,
+          "chars": 794
+        },
+        {
+          "id": "osn/book/OSTEP_18_Introduction_to_Paging#c0014",
+          "score": 0.804,
+          "chars": 798
+        },
+        {
+          "id": "osn/book/OSTEP_18_Introduction_to_Paging#c0013",
+          "score": 0.8035,
+          "chars": 796
+        },
+        {
+          "id": "osn/book/OSTEP_20_Advanced_Page_Tables#c0001",
+          "score": 0.7995,
+          "chars": 799
+        },
+        {
+          "id": "osn/OSN_Lecture_12_-_Paging_and_TLB#c0012",
+          "score": 0.7978,
+          "chars": 498
+        },
+        {
+          "id": "osn/book/OSTEP_18_Introduction_to_Paging#c0012",
+          "score": 0.797,
+          "chars": 797
+        }
+      ]
+    },
+    {
+      "id": "sci-001",
+      "type": "formula",
+      "rank": 1,
+      "labels": [
+        "science/Science_03_-_Logistic_map#p6",
+        "science/Science_03_-_Logistic_map#p9",
+        "science/Science_04_-_stability_analysis_of_logistic_maps#p1",
+        "science/Science_03_-_Logistic_map#p10",
+        "science/Science_03_-_Logistic_map#p13",
+        "science/Science_03_-_Logistic_map#p14"
+      ],
+      "retrieved": [
+        {
+          "id": "science/Science_04_-_stability_analysis_of_logistic_maps#c0000",
+          "score": 0.8377,
+          "chars": 491
+        },
+        {
+          "id": "science/Science_03_-_Logistic_map#c0025",
+          "score": 0.8052,
+          "chars": 497
+        },
+        {
+          "id": "science/Science_03_-_Logistic_map#c0016",
+          "score": 0.8029,
+          "chars": 497
+        },
+        {
+          "id": "science/Science_03_-_Logistic_map#c0017",
+          "score": 0.7886,
+          "chars": 499
+        },
+        {
+          "id": "science/Science_03_-_Logistic_map#c0014",
+          "score": 0.7843,
+          "chars": 498
+        },
+        {
+          "id": "science/Science_03_-_Logistic_map#c0010",
+          "score": 0.7791,
+          "chars": 492
+        },
+        {
+          "id": "science/Science_04_-_stability_analysis_of_logistic_maps#c0005",
+          "score": 0.7745,
+          "chars": 498
+        },
+        {
+          "id": "science/Science_03_-_Logistic_map#c0002",
+          "score": 0.7543,
+          "chars": 497
+        },
+        {
+          "id": "science/Science_03_-_Logistic_map#c0026",
+          "score": 0.7501,
+          "chars": 497
+        },
+        {
+          "id": "science/Science_04_-_stability_analysis_of_logistic_maps#c0001",
+          "score": 0.7434,
+          "chars": 494
+        }
+      ]
+    },
+    {
+      "id": "sci-002",
+      "type": "derivation",
+      "rank": 1,
+      "labels": [
+        "science/Science_04_-_stability_analysis_of_logistic_maps#p1",
+        "science/Science_04_-_stability_analysis_of_logistic_maps#p2",
+        "science/Science_04_-_stability_analysis_of_logistic_maps#p3"
+      ],
+      "retrieved": [
+        {
+          "id": "science/Science_04_-_stability_analysis_of_logistic_maps#c0005",
+          "score": 0.7667,
+          "chars": 498
+        },
+        {
+          "id": "science/Science_04_-_stability_analysis_of_logistic_maps#c0003",
+          "score": 0.7561,
+          "chars": 494
+        },
+        {
+          "id": "science/Science_03_-_Logistic_map#c0002",
+          "score": 0.7478,
+          "chars": 497
+        },
+        {
+          "id": "science/Science_03_-_Logistic_map#c0014",
+          "score": 0.7445,
+          "chars": 498
+        },
+        {
+          "id": "science/Science_03_-_Logistic_map#c0026",
+          "score": 0.7421,
+          "chars": 497
+        },
+        {
+          "id": "science/Science_04_-_stability_analysis_of_logistic_maps#c0000",
+          "score": 0.7413,
+          "chars": 491
+        },
+        {
+          "id": "science/Science_04_-_stability_analysis_of_logistic_maps#c0002",
+          "score": 0.7353,
+          "chars": 499
+        },
+        {
+          "id": "science/Science_03_-_Logistic_map#c0027",
+          "score": 0.7317,
+          "chars": 497
+        },
+        {
+          "id": "science/Science_03_-_Logistic_map#c0024",
+          "score": 0.7283,
+          "chars": 494
+        },
+        {
+          "id": "science/Science_03_-_Logistic_map#c0018",
+          "score": 0.7263,
+          "chars": 497
+        }
+      ]
+    },
+    {
+      "id": "sci-003",
+      "type": "concept",
+      "rank": 1,
+      "labels": [
+        "science/Science_13_-_Quantum_Mechanics_III#p11"
+      ],
+      "retrieved": [
+        {
+          "id": "science/Science_13_-_Quantum_Mechanics_III#c0020",
+          "score": 0.761,
+          "chars": 497
+        },
+        {
+          "id": "science/Science_13_-_Quantum_Mechanics_III#c0021",
+          "score": 0.6821,
+          "chars": 495
+        },
+        {
+          "id": "science/Science_13_-_Quantum_Mechanics_III#c0004",
+          "score": 0.667,
+          "chars": 499
+        },
+        {
+          "id": "science/Science_11_-_Quantum_Mechanics#c0078",
+          "score": 0.6648,
+          "chars": 498
+        },
+        {
+          "id": "science/Science_10_-_Old_quantum_theory#c0008",
+          "score": 0.6614,
+          "chars": 495
+        },
+        {
+          "id": "science/Science_11_-_Quantum_Mechanics#c0017",
+          "score": 0.6608,
+          "chars": 492
+        },
+        {
+          "id": "science/Science_12_-_Quantum_Theory_II#c0018",
+          "score": 0.6578,
+          "chars": 494
+        },
+        {
+          "id": "science/Science_13_-_Quantum_Mechanics_III#c0036",
+          "score": 0.6577,
+          "chars": 490
+        },
+        {
+          "id": "science/Science_13_-_Quantum_Mechanics_III#c0019",
+          "score": 0.6492,
+          "chars": 498
+        },
+        {
+          "id": "science/Science_10_-_Old_quantum_theory#c0055",
+          "score": 0.6459,
+          "chars": 499
+        }
+      ]
+    },
+    {
+      "id": "sci-004",
+      "type": "derivation",
+      "rank": 3,
+      "labels": [
+        "science/Science_05_-_Central_Force_problem#p3",
+        "science/Science_05_-_Central_Force_problem#p15"
+      ],
+      "retrieved": [
+        {
+          "id": "science/Science_05_-_Central_Force_problem#c0000",
+          "score": 0.7555,
+          "chars": 498
+        },
+        {
+          "id": "science/Science_06_-_Lagrangian_and_Hamiltonian_mechanics#c0030",
+          "score": 0.7372,
+          "chars": 493
+        },
+        {
+          "id": "science/Science_05_-_Central_Force_problem#c0005",
+          "score": 0.7333,
+          "chars": 487
+        },
+        {
+          "id": "science/Science_05_-_Central_Force_problem#c0006",
+          "score": 0.7304,
+          "chars": 491
+        },
+        {
+          "id": "science/Science_05_-_Central_Force_problem#c0002",
+          "score": 0.6917,
+          "chars": 497
+        },
+        {
+          "id": "science/Science_01_-_Classical_mechanics1#c0017",
+          "score": 0.6881,
+          "chars": 493
+        },
+        {
+          "id": "science/Science_06_-_Lagrangian_and_Hamiltonian_mechanics#c0087",
+          "score": 0.6856,
+          "chars": 492
+        },
+        {
+          "id": "science/Science_06_-_Lagrangian_and_Hamiltonian_mechanics#c0083",
+          "score": 0.6807,
+          "chars": 493
+        },
+        {
+          "id": "science/Science_05_-_Central_Force_problem#c0001",
+          "score": 0.6714,
+          "chars": 498
+        },
+        {
+          "id": "science/Science_06_-_Lagrangian_and_Hamiltonian_mechanics#c0070",
+          "score": 0.6707,
+          "chars": 499
+        }
+      ]
+    },
+    {
+      "id": "sci-005",
+      "type": "calculation",
+      "rank": 1,
+      "labels": [
+        "science/Science_05_-_Central_Force_problem#p2",
+        "science/Science_05_-_Central_Force_problem#p3"
+      ],
+      "retrieved": [
+        {
+          "id": "science/Science_05_-_Central_Force_problem#c0004",
+          "score": 0.8827,
+          "chars": 499
+        },
+        {
+          "id": "science/Science_05_-_Central_Force_problem#c0003",
+          "score": 0.8269,
+          "chars": 494
+        },
+        {
+          "id": "science/Science_01_-_Classical_mechanics1#c0003",
+          "score": 0.7596,
+          "chars": 497
+        },
+        {
+          "id": "science/Science_13_-_Quantum_Mechanics_III#c0022",
+          "score": 0.7592,
+          "chars": 491
+        },
+        {
+          "id": "science/Science_05_-_Central_Force_problem#c0002",
+          "score": 0.7524,
+          "chars": 497
+        },
+        {
+          "id": "science/Science_06_-_Lagrangian_and_Hamiltonian_mechanics#c0080",
+          "score": 0.7385,
+          "chars": 492
+        },
+        {
+          "id": "science/Science_07_-_STR-lecture#c0038",
+          "score": 0.7297,
+          "chars": 496
+        },
+        {
+          "id": "science/Science_06_-_Lagrangian_and_Hamiltonian_mechanics#c0078",
+          "score": 0.7272,
+          "chars": 498
+        },
+        {
+          "id": "science/Science_06_-_Lagrangian_and_Hamiltonian_mechanics#c0063",
+          "score": 0.7183,
+          "chars": 499
+        },
+        {
+          "id": "science/Science_06_-_Lagrangian_and_Hamiltonian_mechanics#c0058",
+          "score": 0.7182,
+          "chars": 498
+        }
+      ]
+    },
+    {
+      "id": "sci-006",
+      "type": "calculation",
+      "rank": 5,
+      "labels": [
+        "science/Science_12_-_Quantum_Theory_II#p35"
+      ],
+      "retrieved": [
+        {
+          "id": "science/Science_12_-_Quantum_Theory_II#c0077",
+          "score": 0.8529,
+          "chars": 499
+        },
+        {
+          "id": "science/Science_12_-_Quantum_Theory_II#c0066",
+          "score": 0.8384,
+          "chars": 499
+        },
+        {
+          "id": "science/Science_12_-_Quantum_Theory_II#c0013",
+          "score": 0.8328,
+          "chars": 498
+        },
+        {
+          "id": "science/Science_12_-_Quantum_Theory_II#c0071",
+          "score": 0.8257,
+          "chars": 496
+        },
+        {
+          "id": "science/Science_12_-_Quantum_Theory_II#c0067",
+          "score": 0.8248,
+          "chars": 487
+        },
+        {
+          "id": "science/Science_12_-_Quantum_Theory_II#c0076",
+          "score": 0.7847,
+          "chars": 493
+        },
+        {
+          "id": "science/Science_12_-_Quantum_Theory_II#c0068",
+          "score": 0.78,
+          "chars": 498
+        },
+        {
+          "id": "science/Science_12_-_Quantum_Theory_II#c0049",
+          "score": 0.7653,
+          "chars": 494
+        },
+        {
+          "id": "science/Science_12_-_Quantum_Theory_II#c0048",
+          "score": 0.7643,
+          "chars": 497
+        },
+        {
+          "id": "science/Science_12_-_Quantum_Theory_II#c0050",
+          "score": 0.761,
+          "chars": 498
+        }
+      ]
+    },
+    {
+      "id": "sci-007",
+      "type": "calculation",
+      "rank": 1,
+      "labels": [
+        "science/Science_12_-_Quantum_Theory_II#p35",
+        "science/Science_13_-_Quantum_Mechanics_III#p16"
+      ],
+      "retrieved": [
+        {
+          "id": "science/Science_13_-_Quantum_Mechanics_III#c0032",
+          "score": 0.7475,
+          "chars": 499
+        },
+        {
+          "id": "science/Science_12_-_Quantum_Theory_II#c0052",
+          "score": 0.7209,
+          "chars": 498
+        },
+        {
+          "id": "science/Science_13_-_Quantum_Mechanics_III#c0006",
+          "score": 0.7077,
+          "chars": 491
+        },
+        {
+          "id": "science/Science_12_-_Quantum_Theory_II#c0047",
+          "score": 0.7058,
+          "chars": 498
+        },
+        {
+          "id": "science/Science_12_-_Quantum_Theory_II#c0069",
+          "score": 0.7013,
+          "chars": 499
+        },
+        {
+          "id": "science/Science_11_-_Quantum_Mechanics#c0076",
+          "score": 0.6987,
+          "chars": 499
+        },
+        {
+          "id": "science/Science_12_-_Quantum_Theory_II#c0076",
+          "score": 0.6955,
+          "chars": 493
+        },
+        {
+          "id": "science/Science_11_-_Quantum_Mechanics#c0030",
+          "score": 0.6913,
+          "chars": 497
+        },
+        {
+          "id": "science/Science_12_-_Quantum_Theory_II#c0068",
+          "score": 0.6911,
+          "chars": 498
+        },
+        {
+          "id": "science/Science_11_-_Quantum_Mechanics#c0021",
+          "score": 0.6867,
+          "chars": 496
+        }
+      ]
+    },
+    {
+      "id": "sci-008",
+      "type": "definition",
+      "rank": 1,
+      "labels": [
+        "science/Science_08_-_Kinetic_Theory#p4"
+      ],
+      "retrieved": [
+        {
+          "id": "science/Science_08_-_Kinetic_Theory#c0009",
+          "score": 0.8314,
+          "chars": 496
+        },
+        {
+          "id": "science/Science_08_-_Kinetic_Theory#c0000",
+          "score": 0.8152,
+          "chars": 498
+        },
+        {
+          "id": "science/Science_08_-_Kinetic_Theory#c0010",
+          "score": 0.8013,
+          "chars": 496
+        },
+        {
+          "id": "science/Science_08_-_Kinetic_Theory#c0061",
+          "score": 0.7719,
+          "chars": 491
+        },
+        {
+          "id": "science/Science_08_-_Kinetic_Theory#c0011",
+          "score": 0.7548,
+          "chars": 497
+        },
+        {
+          "id": "science/Science_08_-_Kinetic_Theory#c0062",
+          "score": 0.7394,
+          "chars": 174
+        },
+        {
+          "id": "science/Science_08_-_Kinetic_Theory#c0013",
+          "score": 0.7392,
+          "chars": 499
+        },
+        {
+          "id": "science/Science_08_-_Kinetic_Theory#c0007",
+          "score": 0.7306,
+          "chars": 498
+        },
+        {
+          "id": "science/Science_08_-_Kinetic_Theory#c0057",
+          "score": 0.7214,
+          "chars": 492
+        },
+        {
+          "id": "science/Science_08_-_Kinetic_Theory#c0002",
+          "score": 0.7172,
+          "chars": 498
+        }
+      ]
+    },
+    {
+      "id": "sci-009",
+      "type": "concept",
+      "rank": 1,
+      "labels": [
+        "science/Science_10_-_Old_quantum_theory#p16"
+      ],
+      "retrieved": [
+        {
+          "id": "science/Science_10_-_Old_quantum_theory#c0042",
+          "score": 0.7015,
+          "chars": 495
+        },
+        {
+          "id": "science/Science_10_-_Old_quantum_theory#c0006",
+          "score": 0.6982,
+          "chars": 498
+        },
+        {
+          "id": "science/Science_10_-_Old_quantum_theory#c0049",
+          "score": 0.6908,
+          "chars": 497
+        },
+        {
+          "id": "science/Science_10_-_Old_quantum_theory#c0007",
+          "score": 0.6791,
+          "chars": 494
+        },
+        {
+          "id": "science/Science_10_-_Old_quantum_theory#c0055",
+          "score": 0.668,
+          "chars": 499
+        },
+        {
+          "id": "science/Science_10_-_Old_quantum_theory#c0059",
+          "score": 0.6669,
+          "chars": 498
+        },
+        {
+          "id": "science/Science_11_-_Quantum_Mechanics#c0013",
+          "score": 0.6595,
+          "chars": 497
+        },
+        {
+          "id": "science/Science_10_-_Old_quantum_theory#c0005",
+          "score": 0.6581,
+          "chars": 496
+        },
+        {
+          "id": "science/Science_10_-_Old_quantum_theory#c0037",
+          "score": 0.6574,
+          "chars": 499
+        },
+        {
+          "id": "science/Science_10_-_Old_quantum_theory#c0000",
+          "score": 0.6529,
+          "chars": 495
+        }
+      ]
+    },
+    {
+      "id": "sci-010",
+      "type": "definition",
+      "rank": 2,
+      "labels": [
+        "science/Science_09_-_Thermodynamics#p15"
+      ],
+      "retrieved": [
+        {
+          "id": "science/Science_09_-_Thermodynamics#c0010",
+          "score": 0.7182,
+          "chars": 498
+        },
+        {
+          "id": "science/Science_09_-_Thermodynamics#c0045",
+          "score": 0.7114,
+          "chars": 491
+        },
+        {
+          "id": "science/Science_09_-_Thermodynamics#c0008",
+          "score": 0.6812,
+          "chars": 498
+        },
+        {
+          "id": "science/Science_09_-_Thermodynamics#c0011",
+          "score": 0.6764,
+          "chars": 497
+        },
+        {
+          "id": "science/Science_09_-_Thermodynamics#c0048",
+          "score": 0.6756,
+          "chars": 493
+        },
+        {
+          "id": "science/Science_09_-_Thermodynamics#c0049",
+          "score": 0.6723,
+          "chars": 498
+        },
+        {
+          "id": "science/Science_09_-_Thermodynamics#c0072",
+          "score": 0.6675,
+          "chars": 490
+        },
+        {
+          "id": "science/Science_09_-_Thermodynamics#c0056",
+          "score": 0.6674,
+          "chars": 498
+        },
+        {
+          "id": "science/Science_09_-_Thermodynamics#c0005",
+          "score": 0.665,
+          "chars": 498
+        },
+        {
+          "id": "science/Science_09_-_Thermodynamics#c0000",
+          "score": 0.6621,
+          "chars": 490
+        }
+      ]
+    },
+    {
+      "id": "sci-011",
+      "type": "comparison",
+      "rank": 1,
+      "labels": [
+        "science/Science_09_-_Thermodynamics#p15"
+      ],
+      "retrieved": [
+        {
+          "id": "science/Science_09_-_Thermodynamics#c0045",
+          "score": 0.7106,
+          "chars": 491
+        },
+        {
+          "id": "science/Science_09_-_Thermodynamics#c0005",
+          "score": 0.6409,
+          "chars": 498
+        },
+        {
+          "id": "osn/book/OSTEP_B2_Monitors#c0007",
+          "score": 0.6264,
+          "chars": 797
+        },
+        {
+          "id": "science/Science_09_-_Thermodynamics#c0048",
+          "score": 0.6247,
+          "chars": 493
+        },
+        {
+          "id": "osn/book/OSTEP_26_Concurrency_and_Threads#c0037",
+          "score": 0.6218,
+          "chars": 795
+        },
+        {
+          "id": "science/Science_09_-_Thermodynamics#c0010",
+          "score": 0.6146,
+          "chars": 498
+        },
+        {
+          "id": "pns/PnS_Lecture_7#c0015",
+          "score": 0.6143,
+          "chars": 499
+        },
+        {
+          "id": "osn/book/OSTEP_43_LFS#c0017",
+          "score": 0.6119,
+          "chars": 795
+        },
+        {
+          "id": "osn/OSN_Lecture_06_-_MLFQ_Scheduling#c0022",
+          "score": 0.6118,
+          "chars": 492
+        },
+        {
+          "id": "science/Science_09_-_Thermodynamics#c0046",
+          "score": 0.6093,
+          "chars": 491
+        }
+      ]
+    },
+    {
+      "id": "sci-012",
+      "type": "formula",
+      "rank": 1,
+      "labels": [
+        "science/Science_11_-_Quantum_Mechanics#p43",
+        "science/Science_11_-_Quantum_Mechanics#p13",
+        "science/Science_12_-_Quantum_Theory_II#p21",
+        "science/Science_12_-_Quantum_Theory_II#p43",
+        "science/Science_12_-_Quantum_Theory_II#p22",
+        "science/Science_12_-_Quantum_Theory_II#p38"
+      ],
+      "retrieved": [
+        {
+          "id": "science/Science_12_-_Quantum_Theory_II#c0045",
+          "score": 0.8187,
+          "chars": 497
+        },
+        {
+          "id": "science/Science_12_-_Quantum_Theory_II#c0073",
+          "score": 0.8185,
+          "chars": 495
+        },
+        {
+          "id": "science/Science_12_-_Quantum_Theory_II#c0047",
+          "score": 0.8,
+          "chars": 498
+        },
+        {
+          "id": "science/Science_12_-_Quantum_Theory_II#c0012",
+          "score": 0.7909,
+          "chars": 498
+        },
+        {
+          "id": "science/Science_12_-_Quantum_Theory_II#c0082",
+          "score": 0.7748,
+          "chars": 498
+        },
+        {
+          "id": "science/Science_11_-_Quantum_Mechanics#c0005",
+          "score": 0.7689,
+          "chars": 486
+        },
+        {
+          "id": "science/Science_11_-_Quantum_Mechanics#c0026",
+          "score": 0.76,
+          "chars": 497
+        },
+        {
+          "id": "science/Science_11_-_Quantum_Mechanics#c0078",
+          "score": 0.7546,
+          "chars": 498
+        },
+        {
+          "id": "science/Science_12_-_Quantum_Theory_II#c0019",
+          "score": 0.7544,
+          "chars": 497
+        },
+        {
+          "id": "science/Science_11_-_Quantum_Mechanics#c0075",
+          "score": 0.754,
+          "chars": 489
+        }
+      ]
+    },
+    {
+      "id": "sci-013",
+      "type": "concept",
+      "rank": 1,
+      "labels": [
+        "science/Science_02_-_Prey-predator#p3",
+        "science/Science_02_-_Prey-predator#p4",
+        "science/Science_02_-_Prey-predator#p5"
+      ],
+      "retrieved": [
+        {
+          "id": "science/Science_02_-_Prey-predator#c0012",
+          "score": 0.81,
+          "chars": 495
+        },
+        {
+          "id": "science/Science_02_-_Prey-predator#c0042",
+          "score": 0.8081,
+          "chars": 497
+        },
+        {
+          "id": "science/Science_02_-_Prey-predator#c0000",
+          "score": 0.8039,
+          "chars": 499
+        },
+        {
+          "id": "science/Science_02_-_Prey-predator#c0011",
+          "score": 0.7968,
+          "chars": 491
+        },
+        {
+          "id": "science/Science_02_-_Prey-predator#c0008",
+          "score": 0.7929,
+          "chars": 495
+        },
+        {
+          "id": "science/Science_02_-_Prey-predator#c0004",
+          "score": 0.7731,
+          "chars": 499
+        },
+        {
+          "id": "science/Science_02_-_Prey-predator#c0009",
+          "score": 0.7701,
+          "chars": 498
+        },
+        {
+          "id": "science/Science_02_-_Prey-predator#c0027",
+          "score": 0.763,
+          "chars": 497
+        },
+        {
+          "id": "science/Science_02_-_Prey-predator#c0005",
+          "score": 0.7581,
+          "chars": 491
+        },
+        {
+          "id": "science/Science_02_-_Prey-predator#c0013",
+          "score": 0.7563,
+          "chars": 497
+        }
+      ]
+    },
+    {
+      "id": "sci-014",
+      "type": "derivation",
+      "rank": 1,
+      "labels": [
+        "science/Science_07_-_STR-lecture#p22",
+        "science/Science_07_-_STR-lecture#p30"
+      ],
+      "retrieved": [
+        {
+          "id": "science/Science_07_-_STR-lecture#c0038",
+          "score": 0.8425,
+          "chars": 496
+        },
+        {
+          "id": "science/Science_07_-_STR-lecture#c0036",
+          "score": 0.8166,
+          "chars": 495
+        },
+        {
+          "id": "science/Science_07_-_STR-lecture#c0037",
+          "score": 0.8019,
+          "chars": 499
+        },
+        {
+          "id": "science/Science_10_-_Old_quantum_theory#c0051",
+          "score": 0.7873,
+          "chars": 491
+        },
+        {
+          "id": "science/Science_10_-_Old_quantum_theory#c0005",
+          "score": 0.7864,
+          "chars": 496
+        },
+        {
+          "id": "science/Science_07_-_STR-lecture#c0048",
+          "score": 0.7834,
+          "chars": 499
+        },
+        {
+          "id": "science/Science_07_-_STR-lecture#c0035",
+          "score": 0.7694,
+          "chars": 495
+        },
+        {
+          "id": "science/Science_07_-_STR-lecture#c0050",
+          "score": 0.7569,
+          "chars": 494
+        },
+        {
+          "id": "science/Science_12_-_Quantum_Theory_II#c0066",
+          "score": 0.7542,
+          "chars": 499
+        },
+        {
+          "id": "science/Science_11_-_Quantum_Mechanics#c0040",
+          "score": 0.7518,
+          "chars": 489
+        }
+      ]
+    },
+    {
+      "id": "sci-015",
+      "type": "formula",
+      "rank": 3,
+      "labels": [
+        "science/Science_07_-_STR-lecture#p22",
+        "science/Science_10_-_Old_quantum_theory#p20",
+        "science/Science_11_-_Quantum_Mechanics#p9"
+      ],
+      "retrieved": [
+        {
+          "id": "science/Science_10_-_Old_quantum_theory#c0056",
+          "score": 0.7533,
+          "chars": 497
+        },
+        {
+          "id": "science/Science_10_-_Old_quantum_theory#c0034",
+          "score": 0.7428,
+          "chars": 499
+        },
+        {
+          "id": "science/Science_11_-_Quantum_Mechanics#c0020",
+          "score": 0.7369,
+          "chars": 498
+        },
+        {
+          "id": "science/Science_10_-_Old_quantum_theory#c0051",
+          "score": 0.7365,
+          "chars": 491
+        },
+        {
+          "id": "science/Science_07_-_STR-lecture#c0038",
+          "score": 0.7346,
+          "chars": 496
+        },
+        {
+          "id": "science/Science_10_-_Old_quantum_theory#c0005",
+          "score": 0.7285,
+          "chars": 496
+        },
+        {
+          "id": "science/Science_07_-_STR-lecture#c0050",
+          "score": 0.7202,
+          "chars": 494
+        },
+        {
+          "id": "science/Science_07_-_STR-lecture#c0035",
+          "score": 0.7087,
+          "chars": 495
+        },
+        {
+          "id": "science/Science_10_-_Old_quantum_theory#c0059",
+          "score": 0.708,
+          "chars": 498
+        },
+        {
+          "id": "science/Science_11_-_Quantum_Mechanics#c0019",
+          "score": 0.7022,
+          "chars": 496
+        }
+      ]
+    },
+    {
+      "id": "sci-016",
+      "type": "formula",
+      "rank": 1,
+      "labels": [
+        "science/Science_01_-_Classical_mechanics1#p68",
+        "science/Science_01_-_Classical_mechanics1#p70",
+        "science/Science_01_-_Classical_mechanics1#p79",
+        "science/Science_01_-_Classical_mechanics1#p84"
+      ],
+      "retrieved": [
+        {
+          "id": "science/Science_01_-_Classical_mechanics1#c0025",
+          "score": 0.8385,
+          "chars": 495
+        },
+        {
+          "id": "science/Science_01_-_Classical_mechanics1#c0020",
+          "score": 0.761,
+          "chars": 499
+        },
+        {
+          "id": "science/Science_01_-_Classical_mechanics1#c0026",
+          "score": 0.7458,
+          "chars": 493
+        },
+        {
+          "id": "science/Science_01_-_Classical_mechanics1#c0022",
+          "score": 0.7267,
+          "chars": 498
+        },
+        {
+          "id": "science/Science_01_-_Classical_mechanics1#c0014",
+          "score": 0.7255,
+          "chars": 499
+        },
+        {
+          "id": "science/Science_06_-_Lagrangian_and_Hamiltonian_mechanics#c0067",
+          "score": 0.7072,
+          "chars": 499
+        },
+        {
+          "id": "science/Science_01_-_Classical_mechanics1#c0015",
+          "score": 0.7055,
+          "chars": 498
+        },
+        {
+          "id": "science/Science_01_-_Classical_mechanics1#c0016",
+          "score": 0.7052,
+          "chars": 497
+        },
+        {
+          "id": "science/Science_05_-_Central_Force_problem#c0005",
+          "score": 0.7048,
+          "chars": 487
+        },
+        {
+          "id": "science/Science_06_-_Lagrangian_and_Hamiltonian_mechanics#c0084",
+          "score": 0.7026,
+          "chars": 498
+        }
+      ]
+    },
+    {
+      "id": "sci-017",
+      "type": "formula",
+      "rank": 1,
+      "labels": [
+        "science/Science_13_-_Quantum_Mechanics_III#p8"
+      ],
+      "retrieved": [
+        {
+          "id": "science/Science_13_-_Quantum_Mechanics_III#c0014",
+          "score": 0.7766,
+          "chars": 498
+        },
+        {
+          "id": "science/Science_13_-_Quantum_Mechanics_III#c0017",
+          "score": 0.7688,
+          "chars": 499
+        },
+        {
+          "id": "science/Science_13_-_Quantum_Mechanics_III#c0003",
+          "score": 0.7643,
+          "chars": 498
+        },
+        {
+          "id": "science/Science_13_-_Quantum_Mechanics_III#c0001",
+          "score": 0.7533,
+          "chars": 483
+        },
+        {
+          "id": "science/Science_13_-_Quantum_Mechanics_III#c0033",
+          "score": 0.7501,
+          "chars": 492
+        },
+        {
+          "id": "science/Science_13_-_Quantum_Mechanics_III#c0004",
+          "score": 0.7402,
+          "chars": 499
+        },
+        {
+          "id": "science/Science_12_-_Quantum_Theory_II#c0024",
+          "score": 0.7402,
+          "chars": 491
+        },
+        {
+          "id": "science/Science_12_-_Quantum_Theory_II#c0004",
+          "score": 0.738,
+          "chars": 490
+        },
+        {
+          "id": "science/Science_13_-_Quantum_Mechanics_III#c0018",
+          "score": 0.7322,
+          "chars": 491
+        },
+        {
+          "id": "science/Science_13_-_Quantum_Mechanics_III#c0039",
+          "score": 0.7308,
+          "chars": 197
+        }
+      ]
+    },
+    {
+      "id": "sci-018",
+      "type": "derivation",
+      "rank": 1,
+      "labels": [
+        "science/Science_08_-_Kinetic_Theory#p23",
+        "science/Science_08_-_Kinetic_Theory#p10",
+        "science/Science_08_-_Kinetic_Theory#p19",
+        "science/Science_08_-_Kinetic_Theory#p20",
+        "science/Science_08_-_Kinetic_Theory#p18"
+      ],
+      "retrieved": [
+        {
+          "id": "science/Science_08_-_Kinetic_Theory#c0041",
+          "score": 0.8261,
+          "chars": 492
+        },
+        {
+          "id": "science/Science_08_-_Kinetic_Theory#c0033",
+          "score": 0.8219,
+          "chars": 499
+        },
+        {
+          "id": "science/Science_08_-_Kinetic_Theory#c0038",
+          "score": 0.8142,
+          "chars": 497
+        },
+        {
+          "id": "science/Science_08_-_Kinetic_Theory#c0034",
+          "score": 0.8062,
+          "chars": 497
+        },
+        {
+          "id": "science/Science_08_-_Kinetic_Theory#c0045",
+          "score": 0.7989,
+          "chars": 497
+        },
+        {
+          "id": "science/Science_08_-_Kinetic_Theory#c0024",
+          "score": 0.7692,
+          "chars": 494
+        },
+        {
+          "id": "science/Science_08_-_Kinetic_Theory#c0020",
+          "score": 0.7596,
+          "chars": 494
+        },
+        {
+          "id": "science/Science_08_-_Kinetic_Theory#c0040",
+          "score": 0.7591,
+          "chars": 497
+        },
+        {
+          "id": "science/Science_08_-_Kinetic_Theory#c0042",
+          "score": 0.7531,
+          "chars": 498
+        },
+        {
+          "id": "science/Science_08_-_Kinetic_Theory#c0029",
+          "score": 0.7489,
+          "chars": 498
+        }
+      ]
+    }
+  ]
+}
