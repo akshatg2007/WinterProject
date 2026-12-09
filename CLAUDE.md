@@ -49,6 +49,7 @@ results/           # one results file per experiment
 ## Commands
 (Fill in as the project grows.)
 - Extract text from data/raw + data/transcribed into data/processed: `python -m src.ingest.extract`
+- Chunk data/processed into chunks.jsonl: `python -m src.ingest.chunk --config <name>`
 - Run tests: `pytest`
 - Run evals: `python evals/run_evals.py --config <name>`
 - Start MCP server: `python -m src.server`
@@ -58,4 +59,5 @@ results/           # one results file per experiment
 Week 1: baseline RAG and eval set. (Update this line each week.)
 - Data processing done: all courses (OSN, Science, PnS) extract to `data/processed/` as one `.txt` per lecture with `[page N]` markers.
   PnS lectures 5–24 come from transcriptions in `data/transcribed/pns/` (lectures 7–8 include the handwritten notes), which override the raw PDFs.
-- Next: chunking (my part), then the eval set.
+- Chunking done: `src/ingest/chunk.py` (strategies `page` and `fixed`, set in the config) writes `data/processed/chunks.jsonl`.
+- Next: the eval set (`evals/questions.jsonl`), then embeddings + retrieval.

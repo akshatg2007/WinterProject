@@ -5,14 +5,21 @@ name: baseline
 paths:
   raw_dir: data/raw
   processed_dir: data/processed
+  chunks: data/processed/chunks.jsonl   # output of: python -m src.ingest.chunk --config <name>
   index_dir: indexes/baseline
   questions: evals/questions.jsonl
   results_dir: results
 
 chunking:
-  strategy: fixed        # fixed | heading (later)
-  chunk_size: 500        # characters (or tokens, your choice — document it)
-  chunk_overlap: 50
+  strategy: page         # page: one chunk per [page N] / [slide N] block
+                         # fixed: sliding window of chunk_size characters (heading-based later)
+  # Used only by strategy: fixed
+  chunk_size: 500        # characters. all-MiniLM-L6-v2 truncates at 256 tokens (~800-1000 chars
+                         # of prose, fewer with LaTeX), so text past that is never embedded.
+  chunk_overlap: 50      # characters shared by consecutive chunks; must be < chunk_size
+  # Used by every strategy
+  min_chars: 0           # drop chunks shorter than this (title/divider slides); 0 keeps all
+  prepend_title: false   # prefix each chunk's text with "<source> | <slide title>" before embedding
 
 embedding:
   model: sentence-transformers/all-MiniLM-L6-v2
