@@ -47,3 +47,12 @@ def test_metrics_and_records() -> None:
     assert retriever.calls == [("q1", 5), ("q2", 5)]  # retrieves max(ks) once
     assert metrics["avg_chars@1"] == 100
     assert metrics["avg_chars@5"] == 200  # each fake result list has two chunks
+
+
+def test_retrieved_entry_keeps_hybrid_ranks_only_when_present() -> None:
+    from evals.run_evals import retrieved_entry
+
+    plain = {"id": "a", "text": "abcd", "score": 0.123456}
+    assert retrieved_entry(plain) == {"id": "a", "score": 0.1235, "chars": 4}
+    hybrid = {**plain, "vector_rank": 3, "bm25_rank": None}
+    assert retrieved_entry(hybrid) == {"id": "a", "score": 0.1235, "chars": 4, "vector_rank": 3, "bm25_rank": None}

@@ -10,7 +10,7 @@ def test_baseline_config_loads() -> None:
 import pytest
 
 
-@pytest.mark.parametrize("name", ["baseline", "fixed_all", "rerank", "bge_small"])
+@pytest.mark.parametrize("name", ["baseline", "fixed_all", "rerank", "bge_small", "bm25", "hybrid"])
 def test_chunking_settings_are_valid(name: str) -> None:
     config = load_config(name)
     chunking = config["chunking"]
@@ -23,7 +23,7 @@ def test_chunking_settings_are_valid(name: str) -> None:
         assert override.get("strategy", "page") in {"page", "fixed"}, folder
 
 
-@pytest.mark.parametrize("name", ["baseline", "fixed_all", "rerank", "bge_small"])
+@pytest.mark.parametrize("name", ["baseline", "fixed_all", "rerank", "bge_small", "bm25", "hybrid"])
 def test_rerank_settings_are_valid(name: str) -> None:
     rerank = load_config(name)["retrieval"]["rerank"]
     assert isinstance(rerank["enabled"], bool)
@@ -47,3 +47,19 @@ def test_bge_small_differs_from_fixed_all_only_in_embedding() -> None:
         exp[key] = base[key]
     exp["paths"]["index_dir"] = base["paths"]["index_dir"]
     assert exp == base
+
+
+@pytest.mark.parametrize("name", ["bm25", "hybrid"])
+def test_keyword_configs_differ_from_fixed_all_only_in_method(name: str) -> None:
+    base, exp = load_config("fixed_all"), load_config(name)
+    assert exp["retrieval"]["method"] == name and base["retrieval"]["method"] == "vector"
+    exp["retrieval"]["method"] = base["retrieval"]["method"]
+    exp["name"] = base["name"]
+    assert exp == base  # same chunks, same index: only the search method changes
+
+
+@pytest.mark.parametrize("name", ["baseline", "fixed_all", "rerank", "bge_small", "bm25", "hybrid"])
+def test_hybrid_settings_are_valid(name: str) -> None:
+    hybrid = load_config(name)["retrieval"]["hybrid"]
+    assert hybrid["candidates"] >= max(load_config(name)["evals"]["recall_ks"])
+    assert hybrid["rrf_c"] > 0

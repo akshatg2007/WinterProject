@@ -47,6 +47,16 @@ def summarize(records: list[dict], ks: list[int]) -> dict[str, float]:
     return metrics
 
 
+RANK_FIELDS = ("vector_rank", "bm25_rank")  # set by hybrid search
+
+
+def retrieved_entry(result: dict[str, Any]) -> dict[str, Any]:
+    """What a results file keeps about one retrieved chunk."""
+    entry = {"id": result["id"], "score": round(result["score"], 4), "chars": len(result["text"])}
+    entry.update({f: result[f] for f in RANK_FIELDS if f in result})
+    return entry
+
+
 def run_retrieval_evals(
     retriever: Any, questions: list[dict], ks: list[int]
 ) -> tuple[dict[str, Any], list[dict]]:
@@ -61,10 +71,7 @@ def run_retrieval_evals(
             "type": q["type"],
             "rank": rank,
             "labels": q["source_chunk_ids"],
-            "retrieved": [
-                {"id": r["id"], "score": round(r["score"], 4), "chars": len(r["text"])}
-                for r in results
-            ],
+            "retrieved": [retrieved_entry(r) for r in results],
         })
 
     metrics: dict[str, Any] = summarize(records, ks)

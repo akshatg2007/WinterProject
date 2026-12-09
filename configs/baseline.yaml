@@ -31,8 +31,11 @@ embedding:
   query_prefix: ""       # text put before each query (not chunks) when embedding; some models expect one
 
 retrieval:
-  method: vector         # vector | bm25 | hybrid (later)
+  method: vector         # vector | bm25 | hybrid
   k: 5                   # chunks returned per query (MCP server and answer evals)
+  hybrid:                # used only by method: hybrid
+    candidates: 50       # chunks each search contributes to the fusion
+    rrf_c: 60            # RRF constant: score = sum 1 / (rrf_c + rank)
   rerank:
     enabled: false       # re-score dense candidates with a cross-encoder, then reorder
     model: cross-encoder/ms-marco-MiniLM-L-6-v2
