@@ -14,7 +14,7 @@ import pytest
 
 from src.ingest.chunk import chunk_all, chunk_document
 
-REQUIRED_KEYS = {"id", "text", "source", "page"}
+REQUIRED_KEYS = {"id", "text", "source", "page", "pages"}
 TRANSCRIBED = Path(__file__).resolve().parent.parent / "data" / "transcribed" / "pns"
 
 DOC = """[page 1]
@@ -162,3 +162,49 @@ def test_fixed_chunks_record_the_page_they_start_on() -> None:
 def test_unknown_strategy_is_rejected() -> None:
     with pytest.raises(ValueError):
         chunk_document(DOC, "pns/PnS_Lecture_12", {**PAGE, "strategy": "sentences"})
+
+
+# --- pages covered and per-folder overrides -------------------------------
+
+def test_page_chunks_cover_exactly_their_page() -> None:
+    chunks = run_chunk(DOC, "pns/PnS_Lecture_12", PAGE)
+    assert [c["pages"] for c in chunks] == [[1], [2], [4]]
+
+
+def test_fixed_chunks_list_every_page_they_cover() -> None:
+    chunks = run_chunk(DOC, "pns/PnS_Lecture_12", {**PAGE, "strategy": "fixed", "chunk_size": 200, "chunk_overlap": 20})
+    assert chunks[0]["pages"][0] == 1
+    assert any(len(c["pages"]) > 1 for c in chunks)  # some window crosses a page boundary
+    covered = {p for c in chunks for p in c["pages"]}
+    assert covered == {1, 2, 4}
+    for c in chunks:
+        assert c["page"] == c["pages"][0]
+
+
+def test_overrides_apply_per_folder(tmp_path: Path) -> None:
+    from src.ingest.chunk import settings_for
+
+    chunking = {**PAGE, "overrides": {"OSN/book": {"strategy": "fixed", "chunk_size": 800}}}
+    assert settings_for("osn/book/Chapter_04", chunking)["strategy"] == "fixed"
+    assert settings_for("osn/book/Chapter_04", chunking)["chunk_size"] == 800
+    assert settings_for("osn/Lecture_3", chunking)["strategy"] == "page"
+    assert settings_for("osn/bookmarks", chunking)["strategy"] == "page"  # whole folder names only
+    assert "overrides" not in settings_for("osn/Lecture_3", chunking)
+
+
+def test_chunk_all_uses_the_override_for_matching_files(tmp_path: Path) -> None:
+    processed = tmp_path / "processed"
+    (processed / "osn" / "book").mkdir(parents=True)
+    long_page = "Paging maps virtual pages to physical frames. " * 20
+    (processed / "osn" / "book" / "Chapter_1.txt").write_text(f"[page 1]\n{long_page}", encoding="utf-8")
+    (processed / "osn" / "Lecture_1.txt").write_text(f"[page 1]\n{long_page}", encoding="utf-8")
+    out = tmp_path / "chunks.jsonl"
+    chunking = {**PAGE, "overrides": {"osn/book": {"strategy": "fixed", "chunk_size": 300, "chunk_overlap": 30}}}
+
+    chunk_all(processed, out, chunking)
+
+    records = [json.loads(line) for line in out.read_text(encoding="utf-8").splitlines()]
+    book = [r for r in records if r["source"] == "osn/book/Chapter_1"]
+    slides = [r for r in records if r["source"] == "osn/Lecture_1"]
+    assert len(slides) == 1 and slides[0]["id"] == "osn/Lecture_1#p1"
+    assert len(book) > 1 and all(len(r["text"]) <= 300 for r in book)

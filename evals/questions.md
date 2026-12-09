@@ -26,8 +26,10 @@ Format of each question (the type after "·" is optional):
     in the notes, to check the assistant says so instead of using a textbook proof.
 - `**Question:**` in your own words, the way you'd really ask it.
 - `**Answer:**` the answer you'd accept. It can span several lines.
-- `**Sources:**` chunk ids from `data/processed/chunks.jsonl` that contain the answer,
-  comma-separated, or `none` if the notes don't cover it.
+- `**Sources:**` the pages that contain the answer, as `<source>#p<page>` (e.g.
+  `pns/PnS_Lecture_8#p16`), comma-separated, or `none` if the notes don't cover it.
+  With the baseline config these are the slide chunk ids in `data/processed/chunks.jsonl`.
+  For book chapters (fixed windows) use the page number too: any chunk covering that page counts.
 
 Goal: about 20 questions per course, with a mix of types and lectures. A rough mix: 4 definition,
 4 concept/comparison, 3 formula, 3 derivation, 2 calculation, 1-2 worked-example/handwritten,

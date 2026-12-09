@@ -25,7 +25,7 @@ def test_missing_and_empty_fields_are_reported() -> None:
 
 def test_unknown_chunk_ids_are_reported() -> None:
     errors = check_questions([q("q001", ["pns/PnS_Lecture_8#p99"])], CHUNKS)
-    assert errors == ["q001: chunk id 'pns/PnS_Lecture_8#p99' not found in chunks file"]
+    assert errors == ["q001: 'pns/PnS_Lecture_8#p99' is not a page any chunk covers"]
 
 
 def test_chunk_check_is_skipped_without_a_chunks_file() -> None:
@@ -42,3 +42,15 @@ def test_summary_counts_courses_lectures_and_types() -> None:
     assert "3 questions (1 unanswerable, 1 with more than one source chunk)" in summary
     assert "osn 1, pns 1" in summary
     assert "pns/PnS_Lecture_8: 1" in summary
+
+
+def test_page_labels_match_chunks_from_any_strategy() -> None:
+    from evals.check_questions import known_labels
+
+    chunks = [
+        {"id": "pns/PnS_Lecture_8#c0007", "source": "pns/PnS_Lecture_8", "page": 15, "pages": [15, 16]},
+        {"id": "pns/PnS_Lecture_7#p62", "source": "pns/PnS_Lecture_7", "page": 62},
+    ]
+    labels = known_labels(chunks)
+    assert check_questions([q("q001", ["pns/PnS_Lecture_8#p16", "pns/PnS_Lecture_7#p62"])], labels) == []
+    assert check_questions([q("q002", ["pns/PnS_Lecture_8#p17"])], labels) != []

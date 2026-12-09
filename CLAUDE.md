@@ -61,5 +61,7 @@ results/           # one results file per experiment
 Week 1: baseline RAG and eval set. (Update this line each week.)
 - Data processing done: all courses (OSN, Science, PnS) extract to `data/processed/` as one `.txt` per lecture with `[page N]` markers.
   PnS lectures 5–24 come from transcriptions in `data/transcribed/pns/` (lectures 7–8 include the handwritten notes), which override the raw PDFs.
-- Chunking done: `src/ingest/chunk.py` (strategies `page` and `fixed`, set in the config) writes `data/processed/chunks.jsonl`.
+- Chunking done: `src/ingest/chunk.py` (strategies `page` and `fixed`, per-folder `overrides` in the config) writes `data/processed/chunks.jsonl`.
+  Baseline: `page` for slides, `fixed` 800/100 for `osn/book/`. Experiment `fixed_all`: `fixed` for slides too.
+  Eval sources are page labels (`<source>#p<page>`); a chunk is a hit if its `pages` covers a labelled page.
 - Next: the eval set (`evals/questions.jsonl`), then embeddings + retrieval.

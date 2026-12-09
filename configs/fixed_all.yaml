@@ -1,0 +1,40 @@
+# Experiment: fixed windows for the slides too (baseline uses one chunk per page).
+# Only chunking.strategy differs from baseline (plus output paths).
+# Baseline experiment config. Copy this file to make a new experiment,
+# change ONE thing, and run: python evals/run_evals.py --config <name>
+name: fixed_all
+
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  chunks: data/processed/chunks_fixed_all.jsonl   # output of: python -m src.ingest.chunk --config <name>
+  index_dir: indexes/fixed_all
+  questions: evals/questions.jsonl
+  results_dir: results
+
+chunking:
+  strategy: fixed        # CHANGED from page. page: one chunk per [page N] / [slide N] block
+                         # fixed: sliding window of chunk_size characters (heading-based later)
+  # Used only by strategy: fixed
+  chunk_size: 500        # characters. all-MiniLM-L6-v2 truncates at 256 tokens (~800-1000 chars
+                         # of prose, fewer with LaTeX), so text past that is never embedded.
+  chunk_overlap: 50      # characters shared by consecutive chunks; must be < chunk_size
+  # Used by every strategy
+  min_chars: 0           # drop chunks shorter than this (title/divider slides); 0 keeps all
+  prepend_title: false   # prefix each chunk's text with "<source> | <slide title>" before embedding
+  # Per-folder settings (folder relative to processed_dir; replaces the defaults above).
+  # Book chapters are long continuous pages: one page is ~600-800 tokens, far past the
+  # embedding model's 256-token limit, so they use fixed windows.
+  overrides:
+    osn/book: {strategy: fixed, chunk_size: 800, chunk_overlap: 100}
+
+embedding:
+  model: sentence-transformers/all-MiniLM-L6-v2
+
+retrieval:
+  method: vector         # vector | bm25 | hybrid (later)
+  k: 5
+
+llm:
+  generator: gemini-2.0-flash
+  judge: gemini-2.0-flash
