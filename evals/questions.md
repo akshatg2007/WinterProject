@@ -204,18 +204,372 @@ $f_{X|\Theta}(x \mid \theta)\, f_\Theta(\theta)$, so the prior is included.
 
 # OSN
 
+Drafts written from sampled chunks of the lecture slides and OSTEP (`sample_chunks.py`, seed 1),
+with extra sources found by `find_sources.py`. Network questions also cite the networking
+textbook at its current path (`osn/OSN_Textbook_-_...`): if you move it into `osn/book/`,
+find-and-replace `osn/OSN_Textbook` with `osn/book/OSN_Textbook`.
+
 ## osn-001 · definition
-**Question:**
+**Question:** What is a page fault, and why is it called a "fault" when the memory access is perfectly legal?
 
-**Answer:**
+**Answer:** A page fault happens when a process accesses a legal page that is not currently in physical
+memory; the OS's page-fault handler then services it (brings the page in). It is really a "page miss",
+but the hardware can't handle it itself and raises an exception, the same mechanism used for illegal
+accesses, which is probably why it's called a fault.
 
-**Sources:**
+**Sources:** osn/OSN_Lecture_13_-_Smaller_Page_Tables_and_Beyond_Physical_Memory#p35, osn/OSN_Lecture_13_-_Smaller_Page_Tables_and_Beyond_Physical_Memory#p40, osn/book/OSTEP_21_Swapping_Mechanisms#p4
+
+## osn-002 · concept
+**Question:** In real MLFQ schedulers, how can a user influence a job's priority, and does the OS have to listen?
+
+**Answer:** With the `nice` command, which raises or lowers a job's priority. It is only a hint the OS
+need not obey. Real systems tune MLFQ differently: Solaris' time-sharing class uses 60 queues with
+tunable tables and a priority boost about every second; FreeBSD uses a formula based on decayed CPU usage.
+
+**Sources:** osn/OSN_Lecture_06_-_MLFQ_Scheduling#p25, osn/book/OSTEP_08_Multi-level_Feedback#p9, osn/book/OSTEP_08_Multi-level_Feedback#p10
+
+## osn-003 · definition
+**Question:** How does a process get a port number? Is it different for clients and servers?
+
+**Answer:** A process is identified by (IP address, protocol, port); ports are 16-bit numbers. Servers
+usually bind to well-known ports (0–1023, e.g. 80 for HTTP), while clients get ephemeral ports that the
+OS assigns temporarily.
+
+**Sources:** osn/OSN_Lecture_09_-_Transport_Layer#p11, osn/OSN_Lecture_09_-_Transport_Layer#p12, osn/OSN_Textbook_-_Computer_Networking_A_Top-Down_Approach#p231
+
+## osn-004 · comparison
+**Question:** With segmentation, how does the hardware know which segment an address belongs to? Compare the two approaches.
+
+**Answer:** Explicit: the top bits of the virtual address select the segment. Simple, fast hardware, but
+it uses up address bits. Implicit: the hardware infers the segment from how the address was formed
+(e.g. from the program counter means code, from the stack pointer means stack). No wasted bits, but
+slightly more logic and the rules can get tricky.
+
+**Sources:** osn/OSN_Lecture_11_-_Address_Translation_and_Segmentation#p37, osn/OSN_Lecture_11_-_Address_Translation_and_Segmentation#p38
+
+## osn-005 · concept
+**Question:** Why can't the OS just be a library that applications call directly? What are system calls for?
+
+**Answer:** OS code must be treated specially: if any application could, say, read anywhere on the disk,
+there would be no protection. System calls transfer control into the OS through special hardware
+instructions while raising the privilege level. Applications run in user mode, where the hardware
+restricts what they can do; the OS runs in kernel mode.
+
+**Sources:** osn/OSN_Lecture_01_-_Introduction_to_OS#p21, osn/OSN_Lecture_04_-_Limited_Direct_Execution#p6, osn/book/OSTEP_02_Introduction#p13, osn/book/OSTEP_06_Direct_Execution#p3, osn/book/OSTEP_06_Direct_Execution#p14
+
+## osn-006 · concept
+**Question:** Walk me through what happens when a user process makes a system call, from the trap to returning.
+
+**Answer:** The process executes a trap instruction, which saves its registers, jumps into the kernel and
+raises the privilege level to kernel mode. The user code puts a system-call number in place, and the OS
+uses the trap table (set up at boot) to find the handler. When done, the OS executes return-from-trap,
+which restores the registers and returns to the user program while lowering the privilege level back
+to user mode.
+
+**Sources:** osn/OSN_Lecture_04_-_Limited_Direct_Execution#p5, osn/OSN_Lecture_04_-_Limited_Direct_Execution#p10, osn/OSN_Lecture_01_-_Introduction_to_OS#p22, osn/book/OSTEP_06_Direct_Execution#p14
+
+## osn-007 · definition
+**Question:** What do the session, presentation and application layers of the OSI model do?
+
+**Answer:** Session (L5): manages connections between devices: establishing, maintaining and terminating
+them. Presentation (L6): makes sure data is in a format both sides understand, including encryption
+and compression. Application (L7): provides network services to applications such as browsers and email.
+
+**Sources:** osn/OSN_Lecture_08_-_Networks_Introduction#p29, osn/OSN_Textbook_-_Computer_Networking_A_Top-Down_Approach#p80
+
+## osn-008 · concept
+**Question:** How does a file system reduce disk I/O with caching, and why is a unified page cache better than a fixed-size file cache?
+
+**Answer:** Popular blocks are cached in DRAM with LRU-like replacement, so the first open costs many I/Os
+and later opens are cache hits. A static partition (e.g. about 10% of RAM for files) is predictable but
+wastes idle memory and can't grow; a unified page cache shares memory between process pages and file
+pages, so the boundary moves with demand and memory is used better.
+
+**Sources:** osn/OSN_Lecture_19_-_File_System_Implementation#p24, osn/OSN_Lecture_19_-_File_System_Implementation#p29
+
+## osn-009 · definition
+**Question:** What does the test-and-set instruction do, and why is it useful for building locks?
+
+**Answer:** It returns the old value at a memory location and stores a new value there, as one atomic
+step: nobody can sneak in between the read and the write. That atomicity lets you build a working spin
+lock: keep doing test-and-set(flag, 1) until it returns 0.
+
+**Sources:** osn/OSN_Lecture_15_-_Introduction_to_Locks#p15, osn/book/OSTEP_28_Locks#p6, osn/book/OSTEP_28_Locks#p7
+
+## osn-010 · concept
+**Question:** How can a program find out a file's size, owner or last modification time, and where is that information stored?
+
+**Answer:** With `stat(path)` or `fstat(fd)`, which fill a `struct stat` (device, inode number, mode,
+number of links, owner, size, blocks, access/modification/status-change times). This metadata lives in
+the file's inode on disk; active inodes are cached in memory.
+
+**Sources:** osn/OSN_Lecture_18_-_Files_and_Directories#p16, osn/book/OSTEP_39_Files_and_Directories#p14, osn/book/OSTEP_39_Files_and_Directories#p15
+
+## osn-011 · definition
+**Question:** What are the classic mistakes people make with `malloc` and `free`?
+
+**Answer:** Forgetting to allocate memory; not allocating enough (overflow); forgetting to initialize
+it; forgetting to free it (leak); freeing it before you're done (dangling pointer); freeing it twice
+(double free); and calling `free()` incorrectly (invalid free). They often compile and even run without
+complaint.
+
+**Sources:** osn/OSN_Lecture_10_-_Address_Space_and_Memory_API#p21, osn/OSN_Lecture_10_-_Address_Space_and_Memory_API#p24, osn/book/OSTEP_14_Memory_API#p6, osn/book/OSTEP_14_Memory_API#p7
+
+## osn-012 · concept
+**Question:** Why might a process run slower if the scheduler keeps moving it between CPUs?
+
+**Answer:** Cache affinity: while running on a CPU, a process builds up state in that CPU's caches and
+TLB. Running it on the same CPU again is faster; on a different CPU it must reload that state (still
+correct thanks to cache coherence, just slower). A multiprocessor scheduler should weigh affinity
+against load balancing.
+
+**Sources:** osn/OSN_Lecture_07_-_CFS_and_Multiprocessor_Scheduling#p21
+
+## osn-013 · concept
+**Question:** In the dining philosophers problem, why does "grab the left fork, then the right fork" fail, and how is it fixed?
+
+**Answer:** It can deadlock: if every philosopher grabs their left fork at the same time, each holds one
+fork and waits forever for the other. The fix is to break the circular dependency: one philosopher
+(e.g. the last) grabs the right fork first, then the left.
+
+**Sources:** osn/book/OSTEP_31_Semaphores#p15, osn/book/OSTEP_31_Semaphores#p16, osn/OSN_Lecture_17_-_Semaphores#p23, osn/OSN_Lecture_17_-_Semaphores#p29
+
+## osn-014 · definition
+**Question:** In the basic MLFQ scheduler, what happens to a job's priority when it arrives, when it uses up its time allotment, and when it gives up the CPU early?
+
+**Answer:** Rule 3: a new job starts at the highest priority (top queue). Rule 4a: if it uses up its
+allotment while running, its priority drops one level. Rule 4b: if it gives up the CPU (e.g. for I/O)
+before the allotment is up, it stays at the same priority and its allotment is reset.
+
+**Sources:** osn/book/OSTEP_08_Multi-level_Feedback#p3, osn/book/OSTEP_08_Multi-level_Feedback#p4, osn/OSN_Lecture_06_-_MLFQ_Scheduling#p8
+
+## osn-015 · calculation
+**Question:** Three jobs arrive at the same time: A needs 100 s, B and C need 10 s each. Under FIFO, with A first, what is the average turnaround time, and what is this problem called?
+
+**Answer:** Turnaround times are 100, 110 and 120 s, so the average is $\frac{100 + 110 + 120}{3} = 110$ s.
+Short jobs stuck behind a long one is the convoy effect; running the short jobs first (SJF) fixes it.
+
+**Sources:** osn/book/OSTEP_07_CPU_Scheduling#p3, osn/book/OSTEP_07_CPU_Scheduling#p4, osn/OSN_Lecture_05_-_Scheduling#p10
+
+## osn-016 · concept
+**Question:** Why do Unix file systems use a simple 9-bit permission scheme stored in the inode instead of general access control lists?
+
+**Answer:** The inode is read anyway to do almost anything with a file, so if the ACL is embedded in
+it there are no extra seeks or reads, and checking a few bits is simple logic instead of searching a
+list of arbitrary length. The cost is that it can't express complex access modes or sharing; some
+systems (e.g. Windows) allow more general ACLs as extensions.
+
+**Sources:** osn/book/OSTEP_55_Access_Control#p5, osn/book/OSTEP_55_Access_Control#p6, osn/book/OSTEP_55_Access_Control#p7
+
+## osn-017 · calculation
+**Question:** A process has a 64-byte address space with 16-byte pages, and its page table maps virtual page 1 to physical frame 7. What physical address does virtual address 21 translate to?
+
+**Answer:** $21 = 010101_2$: the top 2 bits are the VPN ($01 = 1$) and the low 4 bits are the offset
+($0101 = 5$). VPN 1 maps to PFN 7 ($111_2$), and the offset is not translated, so the physical address
+is $1110101_2 = 117$.
+
+**Sources:** osn/book/OSTEP_18_Introduction_to_Paging#p4, osn/book/OSTEP_18_Introduction_to_Paging#p5, osn/OSN_Lecture_12_-_Paging_and_TLB#p11
+
+## osn-018 · calculation
+**Question:** With 32-bit virtual addresses, 4 KB pages and 4-byte page table entries, how big is a linear page table for one process? And for 100 processes?
+
+**Answer:** 4 KB pages need a 12-bit offset, leaving a 20-bit VPN, so $2^{20} \approx 10^6$ entries.
+At 4 bytes each that's $2^{20} \times 4 = 4$ MB per process, and 400 MB for 100 processes.
+
+**Sources:** osn/book/OSTEP_18_Introduction_to_Paging#p5, osn/book/OSTEP_18_Introduction_to_Paging#p6, osn/book/OSTEP_20_Advanced_Page_Tables#p1
+
+## osn-019 · unanswerable
+**Question:** How does Linux's io_uring interface make asynchronous I/O faster?
+
+**Answer:** Not covered in the notes: the assistant should say so instead of answering from general knowledge.
+
+**Sources:** none
+
+## osn-020 · unanswerable
+**Question:** How does the BBR congestion control algorithm decide its sending rate?
+
+**Answer:** Not covered in the notes: the assistant should say so instead of answering from general knowledge.
+
+**Sources:** none
 
 # Science
 
-## sci-001 · definition
-**Question:**
+Drafts written from sampled chunks (`sample_chunks.py`, seed 1), with extra sources found by
+`find_sources.py`. Note: the text layer of these PDFs flattens math (e.g. $x^* = 1 - \frac{1}{r}$ comes out
+as "x∗ = 1 − 1 r"), so search for words rather than formulas.
 
-**Answer:**
+## sci-001 · formula
+**Question:** What are the fixed points of the logistic map, and for which values of $r$ is the nonzero one stable?
 
-**Sources:**
+**Answer:** For $x_{n+1} = r x_n (1 - x_n)$ the fixed points are $x^* = 0$ and $x^* = 1 - \frac{1}{r}$.
+Since $f'(x) = r - 2rx$, at the nonzero point $f'(x^*) = 2 - r$, and it's stable when $|2 - r| < 1$,
+i.e. $1 < r < 3$. For $0 < r < 1$ the population goes extinct ($x_n \to 0$).
+
+**Sources:** science/Science_03_-_Logistic_map#p6, science/Science_03_-_Logistic_map#p9, science/Science_04_-_stability_analysis_of_logistic_maps#p1
+
+## sci-002 · derivation
+**Question:** Show where the period-2 orbit of the logistic map comes from and why it only exists for $r > 3$.
+
+**Answer:** The 2-cycle points are fixed points of $f(f(x)) = x$. Factoring out the known fixed points
+$x = 0$ and $x = 1 - \frac{1}{r}$ leaves $r^2 x^2 - r(r+1)x + (r+1) = 0$, whose roots are
+$x_{a,b} = \frac{r + 1 \pm \sqrt{(r-3)(r+1)}}{2r}$. The discriminant $(r-3)(r+1)$ is negative for $r < 3$
+(no real orbit), zero at $r = 3$ (both roots merge into $x = \frac{2}{3}$), and positive for $r > 3$: a
+period-doubling (flip) bifurcation.
+
+**Sources:** science/Science_04_-_stability_analysis_of_logistic_maps#p1, science/Science_04_-_stability_analysis_of_logistic_maps#p2, science/Science_04_-_stability_analysis_of_logistic_maps#p3
+
+## sci-003 · concept
+**Question:** How does a scanning tunnelling microscope use quantum tunnelling to image single atoms?
+
+**Answer:** Electrons tunnel across the vacuum gap between a sharp tip and the sample. For a nearly
+constant barrier the current goes as $I \propto T \propto e^{-2\kappa d}$, where $d$ is the gap width; this
+exponential sensitivity to $d$ gives atomic-scale resolution.
+
+**Sources:** science/Science_13_-_Quantum_Mechanics_III#p11
+
+## sci-004 · derivation
+**Question:** Why is motion under a central force always confined to a plane?
+
+**Answer:** For a central force $\mathbf{F} = F(r)\hat{\mathbf{r}}$, $\mathbf{F}$ is parallel to $\mathbf{r}$,
+so the torque $\boldsymbol{\tau} = \mathbf{r} \times \mathbf{F} = 0$ and $\frac{d\mathbf{L}}{dt} = 0$.
+So $\mathbf{L} = \mathbf{r} \times \mathbf{p}$ is constant; since $\mathbf{L}$ is perpendicular to both
+$\mathbf{r}$ and $\mathbf{p}$, the motion stays in the fixed plane perpendicular to $\mathbf{L}$.
+
+**Sources:** science/Science_05_-_Central_Force_problem#p3, science/Science_05_-_Central_Force_problem#p15
+
+## sci-005 · calculation
+**Question:** Two particles of masses $m$ and $2m$ interact through $U(r) = \frac{1}{2}kr^2$. What is their reduced mass and the Lagrangian of the relative motion?
+
+**Answer:** $\mu = \frac{m_1 m_2}{m_1 + m_2} = \frac{m \cdot 2m}{3m} = \frac{2m}{3}$, and
+$L_{rel} = \frac{1}{2}\mu\dot{r}^2 - \frac{1}{2}kr^2 = \frac{m}{3}\dot{r}^2 - \frac{1}{2}kr^2$.
+
+**Sources:** science/Science_05_-_Central_Force_problem#p2, science/Science_05_-_Central_Force_problem#p3
+
+## sci-006 · calculation
+**Question:** Using the uncertainty principle, estimate the minimum kinetic energy of an electron confined to a region of 0.1 nm.
+
+**Answer:** $\Delta x = 10^{-10}$ m gives $\Delta p \gtrsim \frac{\hbar}{2\Delta x} = 5.3 \times 10^{-25}$ kg m/s,
+so $T \gtrsim \frac{(\Delta p)^2}{2m_e} \approx 1.5 \times 10^{-19}$ J $\approx 0.95$ eV. It's an
+order-of-magnitude estimate, not an exact energy.
+
+**Sources:** science/Science_12_-_Quantum_Theory_II#p35
+
+## sci-007 · calculation
+**Question:** For the harmonic oscillator ground state, what are $\Delta x$ and $\Delta p$, and what is their product?
+
+**Answer:** $\langle x \rangle = \langle p \rangle = 0$ by parity, $\langle x^2 \rangle = \frac{\hbar}{2m\omega}$ and
+$\langle p^2 \rangle = \frac{m\hbar\omega}{2}$, so $\Delta x = \sqrt{\frac{\hbar}{2m\omega}}$,
+$\Delta p = \sqrt{\frac{m\hbar\omega}{2}}$ and $\Delta x \Delta p = \frac{\hbar}{2}$: the minimum allowed.
+
+**Sources:** science/Science_12_-_Quantum_Theory_II#p35
+
+## sci-008 · definition
+**Question:** What assumptions does the simple kinetic theory of gases make?
+
+**Answer:** A very large number of molecules ($N \gg 1$); the molecules' own volume is negligible
+compared to the container; they move randomly in all directions ($\langle v_x \rangle = \langle v_y \rangle = \langle v_z \rangle = 0$);
+collisions are perfectly elastic; no intermolecular forces except during collisions; and they obey
+classical mechanics.
+
+**Sources:** science/Science_08_-_Kinetic_Theory#p4
+
+## sci-009 · concept
+**Question:** What was wrong with Rutherford's atomic model, and what did Bohr propose to fix it?
+
+**Answer:** It explained large-angle alpha scattering and the nucleus, but a classical electron in orbit
+is accelerating, so it should radiate, lose energy and spiral into the nucleus, and the model can't
+explain discrete spectra. Bohr postulated stationary orbits that don't radiate, quantized angular
+momentum, and radiation only in transitions between states, with photon energy equal to the energy
+difference.
+
+**Sources:** science/Science_10_-_Old_quantum_theory#p16
+
+## sci-010 · definition
+**Question:** What is the difference between open, closed and isolated thermodynamic systems?
+
+**Answer:** Open: exchanges both matter and energy with the surroundings. Closed: exchanges energy but
+not matter. Isolated: exchanges neither.
+
+**Sources:** science/Science_09_-_Thermodynamics#p15
+
+## sci-011 · comparison
+**Question:** What's the difference between intensive and extensive variables? Give examples.
+
+**Answer:** Extensive variables scale with the size of the system ($V$, $U$, $S$, $N$); intensive ones
+don't ($T$, $P$, $\rho$).
+
+**Sources:** science/Science_09_-_Thermodynamics#p15
+
+## sci-012 · formula
+**Question:** What are the canonical commutation relation and the position-momentum uncertainty relation?
+
+**Answer:** $[\hat{x}, \hat{p}] = i\hbar$, with $\hat{p} = -i\hbar\nabla$, and $\Delta x \, \Delta p \ge \frac{\hbar}{2}$.
+
+**Sources:** science/Science_11_-_Quantum_Mechanics#p43, science/Science_11_-_Quantum_Mechanics#p13, science/Science_12_-_Quantum_Theory_II#p21, science/Science_12_-_Quantum_Theory_II#p43
+
+## sci-013 · concept
+**Question:** Why do we need coupled equations to model predators and prey instead of separate growth equations?
+
+**Answer:** Populations don't live independently: prey are affected by predators and predators by the
+availability of prey, so both must be described together, $\frac{dN}{dt} = f(N, P)$,
+$\frac{dP}{dt} = g(N, P)$. The model should have prey grow without predators, predators decline without
+prey, predators grow when prey are abundant and prey decline through predation, which leads to coupled
+nonlinear ODEs (Lotka–Volterra).
+
+**Sources:** science/Science_02_-_Prey-predator#p3, science/Science_02_-_Prey-predator#p4
+
+## sci-014 · derivation
+**Question:** Derive the relativistic energy–momentum relation.
+
+**Answer:** From $E = \gamma mc^2$ and $p = \gamma mv$: $E^2 - p^2c^2 = \gamma^2 m^2 c^4\left(1 - \frac{v^2}{c^2}\right) = m^2c^4$,
+since $\gamma^2 = \frac{1}{1 - v^2/c^2}$. So $E^2 = p^2c^2 + m^2c^4$.
+
+**Sources:** science/Science_07_-_STR-lecture#p22, science/Science_07_-_STR-lecture#p30
+
+## sci-015 · formula
+**Question:** How are a photon's energy and momentum related?
+
+**Answer:** A photon is massless, so $E^2 = p^2c^2 + m^2c^4$ becomes $E = pc$.
+
+**Sources:** science/Science_07_-_STR-lecture#p22
+
+## sci-016 · formula
+**Question:** What are the equations of motion for a projectile with air resistance proportional to its velocity?
+
+**Answer:** With $\mathbf{F}_r = -km\mathbf{v}$: $m\ddot{x} = -km\dot{x}$ and $m\ddot{y} = -km\dot{y} - mg$, i.e.
+$\ddot{x} + k\dot{x} = 0$ and $\ddot{y} + k\dot{y} = -g$, with $\dot{x}(0) = v_0\cos\theta$,
+$\dot{y}(0) = v_0\sin\theta$. Air resistance reduces both the flight time and the range.
+
+**Sources:** science/Science_01_-_Classical_mechanics1#p68, science/Science_01_-_Classical_mechanics1#p70, science/Science_01_-_Classical_mechanics1#p79, science/Science_01_-_Classical_mechanics1#p84
+
+## sci-017 · formula
+**Question:** For a particle hitting a finite rectangular barrier with energy below the barrier height, what does the wavefunction look like in each region?
+
+**Answer:** Left ($x < 0$): $\psi_I = Ae^{ikx} + Be^{-ikx}$ (incident + reflected), $k = \frac{\sqrt{2mE}}{\hbar}$.
+Inside ($0 \le x \le a$): $\psi_{II} = Ce^{\kappa x} + De^{-\kappa x}$, $\kappa = \frac{\sqrt{2m(V_0 - E)}}{\hbar}$.
+Right ($x > a$): $\psi_{III} = Fe^{ikx}$ (transmitted). Matching $\psi$ and $\psi'$ at $x = 0$ and $x = a$
+gives four equations for the amplitude ratios.
+
+**Sources:** science/Science_13_-_Quantum_Mechanics_III#p8
+
+## sci-018 · derivation
+**Question:** Show that the rms speed of gas molecules is $\sqrt{3k_BT/m}$.
+
+**Answer:** The average kinetic energy is $\bar{K} = \frac{1}{2}m\overline{v^2} = \frac{1}{2}mv_{rms}^2$, and for an
+ideal gas $\bar{K} = \frac{3}{2}k_BT$. So $v_{rms}^2 = \frac{3k_BT}{m}$ and $v_{rms} = \sqrt{\frac{3k_BT}{m}}$.
+
+**Sources:** science/Science_08_-_Kinetic_Theory#p23, science/Science_08_-_Kinetic_Theory#p10, science/Science_08_-_Kinetic_Theory#p19, science/Science_08_-_Kinetic_Theory#p20
+
+## sci-019 · unanswerable
+**Question:** What does the Navier–Stokes equation describe?
+
+**Answer:** Not covered in the notes: the assistant should say so instead of answering from general knowledge.
+
+**Sources:** none
+
+## sci-020 · unanswerable
+**Question:** How is the Schwarzschild radius of a black hole calculated?
+
+**Answer:** Not covered in the notes: the assistant should say so instead of answering from general knowledge.
+
+**Sources:** none
