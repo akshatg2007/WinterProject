@@ -206,8 +206,7 @@ $f_{X|\Theta}(x \mid \theta)\, f_\Theta(\theta)$, so the prior is included.
 
 Drafts written from sampled chunks of the lecture slides and OSTEP (`sample_chunks.py`, seed 1),
 with extra sources found by `find_sources.py`. Network questions also cite the networking
-textbook at its current path (`osn/book/OSN_Textbook_-_...`): if you move it into `osn/book/`,
-find-and-replace `osn/book/OSN_Textbook` with `osn/book/OSN_Textbook`.
+textbook (`osn/book/OSN_Textbook_-_...`).
 
 ## osn-001 · definition
 **Question:** What is a page fault, and why is it called a "fault" when the memory access is perfectly legal?
