@@ -19,6 +19,7 @@ Subfolders are preserved (e.g. data/raw/os/lec01.pdf -> data/processed/os/lec01.
 """
 
 import argparse
+import re
 from pathlib import Path
 
 from pypdf import PdfReader
@@ -44,6 +45,16 @@ def extract_pdf(path: Path) -> str:
         text = remove_boilerplate(page.extract_text() or "")
         parts.append(f"[page {i}]\n{text}")
     return "\n\n".join(parts)
+
+
+# A page with fewer characters than this probably has no text layer (scanned or image-only).
+MIN_PAGE_CHARS = 30
+
+
+def empty_page_count(extracted: str) -> tuple[int, int]:
+    """Return (pages with almost no text, total pages) for extract_pdf output."""
+    pages = re.split(r"^\[page \d+\]$", extracted, flags=re.MULTILINE)[1:]
+    return sum(len(page.strip()) < MIN_PAGE_CHARS for page in pages), len(pages)
 
 
 def extract_pptx(path: Path) -> str:
@@ -126,10 +137,16 @@ def extract_dir(raw_dir: Path, out_dir: Path, written: dict[str, tuple[Path, Pat
             dest, note = output_path(out_dir, relative), ""
         dest.parent.mkdir(parents=True, exist_ok=True)
         try:
-            dest.write_text(extractor(src), encoding="utf-8")
+            text = extractor(src)
+            dest.write_text(text, encoding="utf-8")
             remove_duplicate_outputs(dest)
             written[key] = (dest, src)
             print(f"ok: {src} -> {dest}{note}")
+            if extractor is extract_pdf:
+                empty, total = empty_page_count(text)
+                if total and empty / total > 0.5:
+                    print(f"  warning: {empty}/{total} pages have almost no text. "
+                          "The PDF may be scanned; it needs a transcription in data/transcribed/.")
         except Exception as e:  # keep going if one file is broken
             print(f"FAILED: {src}: {e}")
 
