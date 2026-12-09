@@ -19,11 +19,24 @@ from pypdf import PdfReader
 from pptx import Presentation
 
 
+# Lines added by PDF editors, not part of the lecture content.
+BOILERPLATE_LINES = {
+    "Made with Xodo PDF Reader and Editor",
+}
+
+
+def remove_boilerplate(text: str) -> str:
+    """Drop whole lines that are known editor watermarks."""
+    lines = [line for line in text.splitlines() if line.strip() not in BOILERPLATE_LINES]
+    return "\n".join(lines).strip()
+
+
 def extract_pdf(path: Path) -> str:
     reader = PdfReader(path)
     parts = []
     for i, page in enumerate(reader.pages, start=1):
-        parts.append(f"[page {i}]\n{(page.extract_text() or '').strip()}")
+        text = remove_boilerplate(page.extract_text() or "")
+        parts.append(f"[page {i}]\n{text}")
     return "\n\n".join(parts)
 
 
