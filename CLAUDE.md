@@ -49,6 +49,7 @@ results/           # one results file per experiment
 ## Commands
 (Fill in as the project grows.)
 - Extract text from data/raw + data/transcribed into data/processed: `python -m src.ingest.extract`
+- Chunk data/processed into chunks.jsonl: `python -m src.ingest.chunk --config <name>`
 - Run tests: `pytest`
 - Run evals: `python evals/run_evals.py --config <name>`
 - Start MCP server: `python -m src.server`
