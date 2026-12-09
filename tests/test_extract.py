@@ -25,5 +25,22 @@ def test_transcription_overrides_raw_file_with_differently_formatted_name(tmp_pa
     extract_all([tmp_path / "raw", tmp_path / "transcribed"], out)
 
     outputs = list(out.rglob("*.txt"))
-    assert outputs == [out / "PnS" / "PnS Lecture 12.txt"]
+    assert outputs == [out / "PnS" / "PnS_Lecture_12.txt"]
     assert "full transcription" in outputs[0].read_text()
+
+
+def test_leftover_outputs_with_other_naming_are_removed(tmp_path) -> None:
+    from src.ingest.extract import extract_all
+
+    raw = tmp_path / "raw" / "pns"
+    raw.mkdir(parents=True)
+    (raw / "PnS Lecture 1.txt").write_text("lecture one")
+    out = tmp_path / "processed"
+    (out / "pns").mkdir(parents=True)
+    (out / "pns" / "PnS Lecture 1.txt").write_text("stale copy")
+    (out / "pns" / "PnS_Lecture_10.txt").write_text("a different lecture")
+
+    extract_all([tmp_path / "raw"], out)
+
+    names = sorted(p.name for p in (out / "pns").iterdir())
+    assert names == ["PnS_Lecture_1.txt", "PnS_Lecture_10.txt"]

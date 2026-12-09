@@ -6,7 +6,12 @@ Source folders are processed in order. data/transcribed/ holds transcriptions of
 image-only PDFs (committed to git); a transcription overrides a raw file with the
 same relative path and name, e.g. data/transcribed/pns/PnS_Lecture_6.md replaces
 data/raw/pns/PnS Lecture 6.pdf. Names are matched loosely (case, spaces, hyphens
-and underscores are ignored), and the override keeps the earlier file's output name.
+and underscores are ignored).
+
+Output names use underscores instead of spaces ("PnS Lecture 6.pdf" -> "PnS_Lecture_6.txt").
+When a file is written, any other .txt in the same output folder that is the same
+document under a differently formatted name (e.g. a leftover "PnS Lecture 6.txt") is
+deleted, so each document has exactly one output file.
 
 Each source file becomes one .txt file. Page/slide boundaries are kept as
 markers like "[page 3]" or "[slide 7]" so chunks can cite where they came from.
@@ -79,6 +84,21 @@ def match_key(relative: Path) -> str:
     return key
 
 
+def output_path(out_dir: Path, relative: Path) -> Path:
+    """Output .txt path for a source file, with spaces in folder and file names replaced by '_'."""
+    parts = [part.replace(" ", "_") for part in relative.with_suffix(".txt").parts]
+    return out_dir.joinpath(*parts)
+
+
+def remove_duplicate_outputs(dest: Path) -> None:
+    """Delete other outputs in dest's folder that are the same document under another name."""
+    key = match_key(Path(dest.name))
+    for other in dest.parent.glob("*.txt"):
+        if other.name != dest.name and match_key(Path(other.name)) == key:
+            other.unlink()
+            print(f"removed duplicate: {other}")
+
+
 def extract_all(raw_dirs: list[Path], out_dir: Path) -> None:
     # match key -> (output path, source file that wrote it)
     written: dict[str, tuple[Path, Path]] = {}
@@ -103,10 +123,11 @@ def extract_dir(raw_dir: Path, out_dir: Path, written: dict[str, tuple[Path, Pat
             dest, previous = written[key]
             note = f" (overrides {previous})"
         else:
-            dest, note = out_dir / relative.with_suffix(".txt"), ""
+            dest, note = output_path(out_dir, relative), ""
         dest.parent.mkdir(parents=True, exist_ok=True)
         try:
             dest.write_text(extractor(src), encoding="utf-8")
+            remove_duplicate_outputs(dest)
             written[key] = (dest, src)
             print(f"ok: {src} -> {dest}{note}")
         except Exception as e:  # keep going if one file is broken
