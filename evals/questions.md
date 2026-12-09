@@ -46,7 +46,7 @@ and add a few for lectures 1-4.
 **Answer:** When $n$ is large and $p$ is small, with $np \to \lambda$: the Poisson PMF
 $p_X(k) = e^{-\lambda} \frac{\lambda^k}{k!}$ is the limit of $\text{Binomial}(n, p)$.
 
-**Sources:** pns/PnS_Lecture_6#p11
+**Sources:** pns/PnS_Lecture_6#p11, pns/PnS_Lecture_18#p4
 
 ## pns-002 · multi-slide
 **Question:** Which distributions in the course have the memoryless property, and what does that property say?
@@ -56,7 +56,7 @@ Geometric: $P(N > k + m \mid N > k) = P(N > m)$.
 Exponential: $P(X > a + h \mid X > a) = \frac{e^{-\lambda(a+h)}}{e^{-\lambda a}} = e^{-\lambda h} = P(X > h)$.
 How long you have already waited doesn't change the distribution of the remaining wait.
 
-**Sources:** pns/PnS_Lecture_6#p10, pns/PnS_Lecture_7#p59, pns/PnS_Lecture_7#p61, pns/PnS_Lecture_7#p62
+**Sources:** pns/PnS_Lecture_6#p10, pns/PnS_Lecture_7#p59, pns/PnS_Lecture_7#p61, pns/PnS_Lecture_7#p62, pns/PnS_Lecture_7#p60
 
 ## pns-003 · handwritten
 **Question:** If I subtract the mean from a normal random variable and divide by its standard deviation, what mean and variance does the result have?
@@ -86,7 +86,7 @@ pdf has the constant $\frac{1}{\sqrt{2\pi}}$.
 **Answer:** $f_Y(y) = f_X(h(y)) \left|\frac{dh}{dy}(y)\right|$, where $h$ is the inverse of $g$.
 For $Y = aX + b$ this gives $f_Y(y) = \frac{1}{|a|} f_X\left(\frac{y-b}{a}\right)$.
 
-**Sources:** pns/PnS_Lecture_8#p39, pns/PnS_Lecture_8#p40, pns/PnS_Lecture_8#p41, pns/PnS_Lecture_8#p42, pns/PnS_Lecture_8#p43, pns/PnS_Lecture_8#p44, pns/PnS_Lecture_8#p45, pns/PnS_Lecture_8#p46
+**Sources:** pns/PnS_Lecture_8#p39, pns/PnS_Lecture_8#p40, pns/PnS_Lecture_8#p41, pns/PnS_Lecture_8#p42, pns/PnS_Lecture_8#p43, pns/PnS_Lecture_8#p44, pns/PnS_Lecture_8#p45, pns/PnS_Lecture_8#p46, pns/PnS_Lecture_8#p37, pns/PnS_Lecture_8#p66, pns/PnS_Lecture_8#p67, pns/PnS_Lecture_19#p4
 
 ## pns-007 · concept
 **Question:** What is the difference between uncorrelated and independent random variables?
@@ -127,7 +127,7 @@ $\sum_{i=0}^{j-1} p_i \le u < \sum_{i=0}^{j} p_i$.
 **Answer:** To sample $X$ with pmf $p$ using $Y$ with pmf $q$, where $\frac{p(y)}{q(y)} \le c$ for all $y$:
 draw $y \sim q$, draw $u \sim U(0, 1)$, accept $y$ if $u \le \frac{p(y)}{c\,q(y)}$, otherwise reject it and repeat.
 
-**Sources:** pns/PnS_Lecture_16#p2
+**Sources:** pns/PnS_Lecture_16#p2, pns/PnS_Lecture_16#p3
 
 ## pns-012 · definition
 **Question:** State the central limit theorem.
@@ -137,7 +137,7 @@ $\hat{\mu}_n = \frac{1}{n}\sum_{i=1}^n X_i$, the standardized mean
 $\frac{\hat{\mu}_n - \mu}{\sigma / \sqrt{n}}$ converges in distribution to $\mathcal{N}(0, 1)$,
 whatever the distribution of the $X_i$.
 
-**Sources:** pns/PnS_Lecture_18#p8
+**Sources:** pns/PnS_Lecture_18#p8, pns/PnS_Lecture_18#p7, pns/PnS_Lecture_8#p18, pns/PnS_Lecture_8#p19, pns/PnS_Lecture_8#p20, pns/PnS_Lecture_8#p21, pns/PnS_Lecture_8#p23
 
 ## pns-013 · definition
 **Question:** What does Markov's inequality say and when can it be used?
@@ -145,7 +145,7 @@ whatever the distribution of the $X_i$.
 **Answer:** For a non-negative random variable $X$ and $a > 0$: $P(X \ge a) \le \frac{E[X]}{a}$.
 It only applies to non-negative random variables and bounds tail probabilities.
 
-**Sources:** pns/PnS_Lecture_22#p2
+**Sources:** pns/PnS_Lecture_22#p2, pns/PnS_Lecture_22#p4
 
 ## pns-014 · formula
 **Question:** How does the mean squared error of an estimator split into bias and variance?
@@ -153,7 +153,7 @@ It only applies to non-negative random variables and bounds tail probabilities.
 **Answer:** $MSE(\hat{\Theta}) = E[(\hat{\Theta} - \theta^*)^2] = Var(\hat{\Theta}) + Bias(\hat{\Theta})^2$,
 so a slightly biased estimator can have lower MSE if its variance is much lower.
 
-**Sources:** pns/PnS_Lecture_21#p8
+**Sources:** pns/PnS_Lecture_21#p8, pns/PnS_Lecture_22#p1
 
 ## pns-015 · concept
 **Question:** Give an example of an estimator that is biased but still consistent.
@@ -161,7 +161,7 @@ so a slightly biased estimator can have lower MSE if its variance is much lower.
 **Answer:** For $X_i \sim \mathcal{N}(\mu, \sigma^2)$, $\hat{\mu}'_n = \frac{1}{n}\sum_{i=1}^n X_i + \frac{1}{n}$
 has bias $\frac{1}{n}$, but $\hat{\mu}'_n \xrightarrow{p} \mu$ as $n \to \infty$.
 
-**Sources:** pns/PnS_Lecture_22#p12
+**Sources:** pns/PnS_Lecture_22#p12, pns/PnS_Lecture_22#p11
 
 ## pns-016 · formula
 **Question:** What is the maximum likelihood estimate of the rate of an exponential distribution?
@@ -234,7 +234,7 @@ tunable tables and a priority boost about every second; FreeBSD uses a formula b
 usually bind to well-known ports (0–1023, e.g. 80 for HTTP), while clients get ephemeral ports that the
 OS assigns temporarily.
 
-**Sources:** osn/OSN_Lecture_09_-_Transport_Layer#p11, osn/OSN_Lecture_09_-_Transport_Layer#p12, osn/book/OSN_Textbook_-_Computer_Networking_A_Top-Down_Approach#p231
+**Sources:** osn/OSN_Lecture_09_-_Transport_Layer#p11, osn/OSN_Lecture_09_-_Transport_Layer#p12, osn/book/OSN_Textbook_-_Computer_Networking_A_Top-Down_Approach#p231, osn/book/OSN_Textbook_-_Computer_Networking_A_Top-Down_Approach#p233
 
 ## osn-004 · comparison
 **Question:** With segmentation, how does the hardware know which segment an address belongs to? Compare the two approaches.
@@ -244,7 +244,7 @@ it uses up address bits. Implicit: the hardware infers the segment from how the 
 (e.g. from the program counter means code, from the stack pointer means stack). No wasted bits, but
 slightly more logic and the rules can get tricky.
 
-**Sources:** osn/OSN_Lecture_11_-_Address_Translation_and_Segmentation#p37, osn/OSN_Lecture_11_-_Address_Translation_and_Segmentation#p38
+**Sources:** osn/OSN_Lecture_11_-_Address_Translation_and_Segmentation#p37, osn/OSN_Lecture_11_-_Address_Translation_and_Segmentation#p38, osn/book/OSTEP_16_Segmentation#p5, osn/book/OSTEP_16_Segmentation#p6
 
 ## osn-005 · concept
 **Question:** Why can't the OS just be a library that applications call directly? What are system calls for?
@@ -265,7 +265,7 @@ uses the trap table (set up at boot) to find the handler. When done, the OS exec
 which restores the registers and returns to the user program while lowering the privilege level back
 to user mode.
 
-**Sources:** osn/OSN_Lecture_04_-_Limited_Direct_Execution#p5, osn/OSN_Lecture_04_-_Limited_Direct_Execution#p10, osn/OSN_Lecture_01_-_Introduction_to_OS#p22, osn/book/OSTEP_06_Direct_Execution#p14
+**Sources:** osn/OSN_Lecture_04_-_Limited_Direct_Execution#p5, osn/OSN_Lecture_04_-_Limited_Direct_Execution#p10, osn/OSN_Lecture_01_-_Introduction_to_OS#p22, osn/book/OSTEP_06_Direct_Execution#p14, osn/book/OSTEP_06_Direct_Execution#p4, osn/book/OSTEP_A2_Virtual_Machines#p4
 
 ## osn-007 · definition
 **Question:** What do the session, presentation and application layers of the OSI model do?
@@ -284,7 +284,7 @@ and later opens are cache hits. A static partition (e.g. about 10% of RAM for fi
 wastes idle memory and can't grow; a unified page cache shares memory between process pages and file
 pages, so the boundary moves with demand and memory is used better.
 
-**Sources:** osn/OSN_Lecture_19_-_File_System_Implementation#p24, osn/OSN_Lecture_19_-_File_System_Implementation#p29
+**Sources:** osn/OSN_Lecture_19_-_File_System_Implementation#p24, osn/OSN_Lecture_19_-_File_System_Implementation#p29, osn/book/OSTEP_40_File_System_Implementation#p14, osn/book/OSTEP_40_File_System_Implementation#p15
 
 ## osn-009 · definition
 **Question:** What does the test-and-set instruction do, and why is it useful for building locks?
@@ -293,7 +293,7 @@ pages, so the boundary moves with demand and memory is used better.
 step: nobody can sneak in between the read and the write. That atomicity lets you build a working spin
 lock: keep doing test-and-set(flag, 1) until it returns 0.
 
-**Sources:** osn/OSN_Lecture_15_-_Introduction_to_Locks#p15, osn/book/OSTEP_28_Locks#p6, osn/book/OSTEP_28_Locks#p7
+**Sources:** osn/OSN_Lecture_15_-_Introduction_to_Locks#p15, osn/book/OSTEP_28_Locks#p6, osn/book/OSTEP_28_Locks#p7, osn/book/OSTEP_28_Locks#p8
 
 ## osn-010 · concept
 **Question:** How can a program find out a file's size, owner or last modification time, and where is that information stored?
@@ -302,7 +302,7 @@ lock: keep doing test-and-set(flag, 1) until it returns 0.
 number of links, owner, size, blocks, access/modification/status-change times). This metadata lives in
 the file's inode on disk; active inodes are cached in memory.
 
-**Sources:** osn/OSN_Lecture_18_-_Files_and_Directories#p16, osn/book/OSTEP_39_Files_and_Directories#p14, osn/book/OSTEP_39_Files_and_Directories#p15
+**Sources:** osn/OSN_Lecture_18_-_Files_and_Directories#p16, osn/book/OSTEP_39_Files_and_Directories#p14, osn/book/OSTEP_39_Files_and_Directories#p15, osn/book/OSTEP_40_File_System_Implementation#p6
 
 ## osn-011 · definition
 **Question:** What are the classic mistakes people make with `malloc` and `free`?
@@ -322,7 +322,7 @@ TLB. Running it on the same CPU again is faster; on a different CPU it must relo
 correct thanks to cache coherence, just slower). A multiprocessor scheduler should weigh affinity
 against load balancing.
 
-**Sources:** osn/OSN_Lecture_07_-_CFS_and_Multiprocessor_Scheduling#p21
+**Sources:** osn/OSN_Lecture_07_-_CFS_and_Multiprocessor_Scheduling#p21, osn/book/OSTEP_10_Multi-CPU_Scheduling#p6
 
 ## osn-013 · concept
 **Question:** In the dining philosophers problem, why does "grab the left fork, then the right fork" fail, and how is it fixed?
@@ -375,7 +375,7 @@ is $1110101_2 = 117$.
 **Answer:** 4 KB pages need a 12-bit offset, leaving a 20-bit VPN, so $2^{20} \approx 10^6$ entries.
 At 4 bytes each that's $2^{20} \times 4 = 4$ MB per process, and 400 MB for 100 processes.
 
-**Sources:** osn/book/OSTEP_18_Introduction_to_Paging#p5, osn/book/OSTEP_18_Introduction_to_Paging#p6, osn/book/OSTEP_20_Advanced_Page_Tables#p1
+**Sources:** osn/book/OSTEP_18_Introduction_to_Paging#p5, osn/book/OSTEP_18_Introduction_to_Paging#p6, osn/book/OSTEP_20_Advanced_Page_Tables#p1, osn/OSN_Lecture_12_-_Paging_and_TLB#p12, osn/OSN_Lecture_13_-_Smaller_Page_Tables_and_Beyond_Physical_Memory#p4
 
 ## osn-019 · unanswerable
 **Question:** How does Linux's io_uring interface make asynchronous I/O faster?
@@ -404,7 +404,7 @@ as "x∗ = 1 − 1 r"), so search for words rather than formulas.
 Since $f'(x) = r - 2rx$, at the nonzero point $f'(x^*) = 2 - r$, and it's stable when $|2 - r| < 1$,
 i.e. $1 < r < 3$. For $0 < r < 1$ the population goes extinct ($x_n \to 0$).
 
-**Sources:** science/Science_03_-_Logistic_map#p6, science/Science_03_-_Logistic_map#p9, science/Science_04_-_stability_analysis_of_logistic_maps#p1
+**Sources:** science/Science_03_-_Logistic_map#p6, science/Science_03_-_Logistic_map#p9, science/Science_04_-_stability_analysis_of_logistic_maps#p1, science/Science_03_-_Logistic_map#p10, science/Science_03_-_Logistic_map#p13, science/Science_03_-_Logistic_map#p14
 
 ## sci-002 · derivation
 **Question:** Show where the period-2 orbit of the logistic map comes from and why it only exists for $r > 3$.
@@ -460,7 +460,7 @@ order-of-magnitude estimate, not an exact energy.
 $\langle p^2 \rangle = \frac{m\hbar\omega}{2}$, so $\Delta x = \sqrt{\frac{\hbar}{2m\omega}}$,
 $\Delta p = \sqrt{\frac{m\hbar\omega}{2}}$ and $\Delta x \Delta p = \frac{\hbar}{2}$: the minimum allowed.
 
-**Sources:** science/Science_12_-_Quantum_Theory_II#p35
+**Sources:** science/Science_12_-_Quantum_Theory_II#p35, science/Science_13_-_Quantum_Mechanics_III#p16
 
 ## sci-008 · definition
 **Question:** What assumptions does the simple kinetic theory of gases make?
@@ -504,7 +504,7 @@ don't ($T$, $P$, $\rho$).
 
 **Answer:** $[\hat{x}, \hat{p}] = i\hbar$, with $\hat{p} = -i\hbar\nabla$, and $\Delta x \, \Delta p \ge \frac{\hbar}{2}$.
 
-**Sources:** science/Science_11_-_Quantum_Mechanics#p43, science/Science_11_-_Quantum_Mechanics#p13, science/Science_12_-_Quantum_Theory_II#p21, science/Science_12_-_Quantum_Theory_II#p43
+**Sources:** science/Science_11_-_Quantum_Mechanics#p43, science/Science_11_-_Quantum_Mechanics#p13, science/Science_12_-_Quantum_Theory_II#p21, science/Science_12_-_Quantum_Theory_II#p43, science/Science_12_-_Quantum_Theory_II#p22, science/Science_12_-_Quantum_Theory_II#p38
 
 ## sci-013 · concept
 **Question:** Why do we need coupled equations to model predators and prey instead of separate growth equations?
@@ -515,7 +515,7 @@ $\frac{dP}{dt} = g(N, P)$. The model should have prey grow without predators, pr
 prey, predators grow when prey are abundant and prey decline through predation, which leads to coupled
 nonlinear ODEs (Lotka–Volterra).
 
-**Sources:** science/Science_02_-_Prey-predator#p3, science/Science_02_-_Prey-predator#p4
+**Sources:** science/Science_02_-_Prey-predator#p3, science/Science_02_-_Prey-predator#p4, science/Science_02_-_Prey-predator#p5
 
 ## sci-014 · derivation
 **Question:** Derive the relativistic energy–momentum relation.
@@ -530,7 +530,7 @@ since $\gamma^2 = \frac{1}{1 - v^2/c^2}$. So $E^2 = p^2c^2 + m^2c^4$.
 
 **Answer:** A photon is massless, so $E^2 = p^2c^2 + m^2c^4$ becomes $E = pc$.
 
-**Sources:** science/Science_07_-_STR-lecture#p22
+**Sources:** science/Science_07_-_STR-lecture#p22, science/Science_10_-_Old_quantum_theory#p20, science/Science_11_-_Quantum_Mechanics#p9
 
 ## sci-016 · formula
 **Question:** What are the equations of motion for a projectile with air resistance proportional to its velocity?
@@ -557,7 +557,7 @@ gives four equations for the amplitude ratios.
 **Answer:** The average kinetic energy is $\bar{K} = \frac{1}{2}m\overline{v^2} = \frac{1}{2}mv_{rms}^2$, and for an
 ideal gas $\bar{K} = \frac{3}{2}k_BT$. So $v_{rms}^2 = \frac{3k_BT}{m}$ and $v_{rms} = \sqrt{\frac{3k_BT}{m}}$.
 
-**Sources:** science/Science_08_-_Kinetic_Theory#p23, science/Science_08_-_Kinetic_Theory#p10, science/Science_08_-_Kinetic_Theory#p19, science/Science_08_-_Kinetic_Theory#p20
+**Sources:** science/Science_08_-_Kinetic_Theory#p23, science/Science_08_-_Kinetic_Theory#p10, science/Science_08_-_Kinetic_Theory#p19, science/Science_08_-_Kinetic_Theory#p20, science/Science_08_-_Kinetic_Theory#p18
 
 ## sci-019 · unanswerable
 **Question:** What does the Navier–Stokes equation describe?

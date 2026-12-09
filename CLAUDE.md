@@ -76,4 +76,5 @@ Week 1: baseline RAG and eval set. (Update this line each week.)
 - `rerank` (ms-marco cross-encoder over dense top 20): 14 better / 13 worse, R@1 flat: no gain, kept off. fixed_all retrieves ~16% less text than baseline at better R@1, so **fixed_all is the new base**.
 - `bge_small` (fixed_all + bge-small): 12 better / 11 worse, MRR equal (Science better, OSN/PnS worse): tie, **keep MiniLM**.
 - All runs put the right lecture first 83% of the time and differ only on the page: labels likely too narrow.
-- Next: expand labels by pooling (top-3 unlabelled pages from every run, judged by reading), then rerun all configs.
+- Labels expanded by pooling: 275 candidate pages read, 38 added to 22 questions (`evals/pool/added_labels.md`).
+- Next: rerun all four configs on the expanded labels and compare.
